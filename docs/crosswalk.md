@@ -79,3 +79,4 @@ DPDP obligations that do not map one-to-one to an ISO Annex A control are still 
 | NIST CSF 2.0 | 17 | 16 |
 
 Crosswalk integrity is enforced by `scripts/validate_catalogue.py`: every id must exist, sit in the correct framework column, have a non-empty rationale, and be reciprocal with control `crosswalk` lists; at least 25 rows are required. `docs/crosswalk.md` is regenerated and compared in `tests/test_crosswalk.py`.
+

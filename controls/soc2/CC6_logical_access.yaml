@@ -1,0 +1,169 @@
+controls:
+- id: SOC2-CC6.1
+  framework: SOC2:TSC
+  ref: CC6.1
+  title: Logical access security software and infrastructure is deployed
+  intent: Access to systems and data requires authenticated, authorised identity and strong credentials
+    such as MFA.
+  theme: SOC 2 CC6 logical access
+  severity: critical
+  owner: Cloud Platform
+  check: aws_iam.users_mfa_enabled
+  manual: false
+  evidence_source: aws_iam
+  remediation: Enforce MFA for all console users, restrict admin access and review authentication configuration
+    quarterly.
+  crosswalk:
+  - ISO-A.5.9
+  - DPDP-14
+  - CSF-ID.AM-01
+  - ISO-A.5.17
+  - DPDP-05
+  - CSF-PR.AA-03
+  - ISO-A.8.2
+  - ISO-A.8.5
+  - SOC2-CC8.1
+  - CSF-PR.PS-01
+  - ISO-A.8.12
+  - CSF-PR.DS-01
+  - ISO-A.8.24
+  - DPDP-06
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.2
+  framework: SOC2:TSC
+  ref: CC6.2
+  title: User registration and authorisation are controlled
+  intent: New user access is requested, approved, provisioned with least privilege and removed when no
+    longer required.
+  theme: SOC 2 CC6 logical access
+  severity: high
+  owner: IT Admin
+  check: gws.users_inventoried
+  manual: false
+  evidence_source: gws_admin
+  remediation: Require approval tickets for account creation, review active directory users monthly and
+    suspend leavers.
+  crosswalk:
+  - ISO-A.5.16
+  - DPDP-03
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.3
+  framework: SOC2:TSC
+  ref: CC6.3
+  title: Role-based access limits permissions to duties
+  intent: Authorisation is based on roles, with least privilege and periodic review of entitlements especially
+    for privileged users.
+  theme: SOC 2 CC6 logical access
+  severity: high
+  owner: Cloud Platform
+  check: aws_iam.least_privilege_admin
+  manual: false
+  evidence_source: aws_iam
+  remediation: Remove direct AdministratorAccess from IAM users, provision through scoped roles and document
+    quarterly access reviews.
+  crosswalk:
+  - ISO-A.5.3
+  - CSF-PR.AA-01
+  - ISO-A.5.15
+  - DPDP-05
+  - ISO-A.5.18
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.4
+  framework: SOC2:TSC
+  ref: CC6.4
+  title: Physical access to facilities is restricted
+  intent: Data centres, server rooms and records storage are protected by badge access, visitor logs and
+    monitoring.
+  theme: SOC 2 CC6 logical access
+  severity: medium
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Keep badge lists, visitor logs and inspection records for facilities holding infrastructure
+    or personal data.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.5
+  framework: SOC2:TSC
+  ref: CC6.5
+  title: Disposal of assets and data is controlled
+  intent: Assets and media are sanitised or destroyed before disposal, and data is erased at end of retention.
+  theme: SOC 2 CC6 logical access
+  severity: medium
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Record asset disposal certificates, secure wipe procedures and data deletion confirmation
+    for end-of-life devices and storage.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.6
+  framework: SOC2:TSC
+  ref: CC6.6
+  title: Logical access boundaries protect against external threats
+  intent: Systems are protected by network boundaries, public-exposure guards and monitoring of external
+    access.
+  theme: SOC 2 CC6 logical access
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.bucket_public_access_blocked
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable S3 Block Public Access at account and bucket level and review public-facing endpoints
+    quarterly.
+  crosswalk:
+  - ISO-A.5.23
+  - CSF-GV.OC-03
+  - ISO-A.8.3
+  - DPDP-05
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.7
+  framework: SOC2:TSC
+  ref: CC6.7
+  title: Data transmission and movement is restricted
+  intent: Data in transit is encrypted and movement between systems or third parties is restricted to
+    approved channels.
+  theme: SOC 2 CC6 logical access
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.tls_only_policy
+  manual: false
+  evidence_source: aws_s3
+  remediation: Deny insecure transport in bucket policies and enforce TLS on external endpoints.
+  crosswalk:
+  - ISO-A.5.14
+  - DPDP-05
+  - CSF-PR.DS-02
+  - ISO-A.8.20
+  - CSF-PR.DS-01
+  - DPDP-11
+  - ISO-A.8.12
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC6.8
+  framework: SOC2:TSC
+  ref: CC6.8
+  title: Malicious software is prevented and detected
+  intent: Endpoints and servers have anti-malware controls, and suspicious software execution is detected
+    and blocked.
+  theme: SOC 2 CC6 logical access
+  severity: high
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain endpoint protection coverage reports, alerting on disabled agents and application
+    allow-listing for servers.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

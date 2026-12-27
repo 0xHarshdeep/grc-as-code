@@ -1,0 +1,41 @@
+{
+  "account_id": "acme-demo.onmicrosoft.example",
+  "calls": [
+    "GET /users",
+    "GET /reports/authenticationMethods/userRegistrationDetails",
+    "GET /directoryRoles",
+    "GET /roleManagement/directory/roleAssignments"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "global_admin_count": 2,
+    "roles": [
+      {
+        "assignments_count": 2,
+        "role": "Global Administrator"
+      },
+      {
+        "assignments_count": 1,
+        "role": "User Administrator"
+      }
+    ],
+    "users": [
+      {
+        "account_enabled": true,
+        "id_hash": "ca0df2c95aa1",
+        "methods": [
+          "microsoftAuthenticator"
+        ],
+        "mfa_registered": true
+      },
+      {
+        "account_enabled": true,
+        "id_hash": "29c1b289e752",
+        "methods": [
+          "fido2"
+        ],
+        "mfa_registered": true
+      }
+    ]
+  }
+}

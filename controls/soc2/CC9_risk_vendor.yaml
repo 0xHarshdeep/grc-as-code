@@ -1,0 +1,40 @@
+controls:
+- id: SOC2-CC9.2
+  framework: SOC2:TSC
+  ref: CC9.2
+  title: Vendor agreements and monitoring are managed
+  intent: Vendor contracts include security and privacy obligations, and vendor performance and incidents
+    are monitored.
+  theme: SOC 2 CC9 risk and vendor
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a vendor register with contracts, due-diligence results and periodic review dates.
+  crosswalk:
+  - ISO-A.5.20
+  - DPDP-08
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-A1.2
+  framework: SOC2:TSC
+  ref: A1.2
+  title: Availability recovery mechanisms exist
+  intent: Backup, recovery and failover capabilities support availability commitments and can be demonstrated.
+  theme: SOC 2 availability
+  severity: medium
+  owner: Cloud Platform
+  check: aws_s3.versioning_enabled
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable versioning on S3 buckets holding critical data and record restore tests for availability-critical
+    systems.
+  crosswalk:
+  - ISO-A.8.13
+  - SOC2-CC7.3
+  - DPDP-05
+  - CSF-RC.RP-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

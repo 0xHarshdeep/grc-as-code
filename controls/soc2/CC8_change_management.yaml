@@ -1,0 +1,58 @@
+controls:
+- id: SOC2-CC8.1
+  framework: SOC2:TSC
+  ref: CC8.1
+  title: Changes are authorised, tested and approved
+  intent: Changes to infrastructure, code and data are authorised, tested, and implemented through controlled
+    release processes.
+  theme: SOC 2 CC8 change management
+  severity: high
+  owner: AppSec
+  check: github.branch_reviews_required
+  manual: false
+  evidence_source: github_repo
+  remediation: Require pull-request approval with stale review dismissal, run CI tests before merge and
+    log production changes.
+  crosswalk:
+  - ISO-A.5.8
+  - DPDP-14
+  - CSF-PR.PS-01
+  - ISO-A.8.5
+  - SOC2-CC6.1
+  - ISO-A.8.28
+  - DPDP-05
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC8.2
+  framework: SOC2:TSC
+  ref: CC8.2
+  title: Emergency and unauthorised changes are prevented
+  intent: Branch protections and change controls prevent unreviewed force pushes and bypass of approval
+    requirements.
+  theme: SOC 2 CC8 change management
+  severity: high
+  owner: AppSec
+  check: github.branch_force_push_blocked
+  manual: false
+  evidence_source: github_repo
+  remediation: Block force pushes on protected branches and require status checks before merge.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC8.3
+  framework: SOC2:TSC
+  ref: CC8.3
+  title: Infrastructure changes are tracked
+  intent: Cloud resource configuration changes are recorded, reviewed and reconciled against the approved
+    baseline.
+  theme: SOC 2 CC8 change management
+  severity: medium
+  owner: Cloud Platform
+  check: aws_config.recorder_enabled
+  manual: false
+  evidence_source: aws_config
+  remediation: Enable AWS Config recording for all supported resources and review configuration change
+    history.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

@@ -1,0 +1,44 @@
+{
+  "account_id": "acme-demo-org",
+  "calls": [
+    "GET /orgs/{org}",
+    "GET /orgs/{org}/repos",
+    "GET /orgs/{org}/members",
+    "GET /orgs/{org}/outside_collaborators",
+    "GET /orgs/{org}/actions/permissions"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "actions_permissions": {
+      "allowed_actions": "selected",
+      "sha_pinning_required": true
+    },
+    "member_count": 4,
+    "org": {
+      "default_repo_permission": "read",
+      "members_can_create_public_repos": false,
+      "members_can_create_repositories": true,
+      "plan_name": "free",
+      "two_factor_required": true
+    },
+    "outside_collaborators_count": 0,
+    "repos": [
+      {
+        "archived": false,
+        "default_branch": "main",
+        "fork": false,
+        "has_branch_protection": null,
+        "name_hash": "9d7a42464833",
+        "visibility": "private"
+      },
+      {
+        "archived": false,
+        "default_branch": "main",
+        "fork": false,
+        "has_branch_protection": null,
+        "name_hash": "82d90a773a82",
+        "visibility": "private"
+      }
+    ]
+  }
+}

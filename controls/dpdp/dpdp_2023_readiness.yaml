@@ -1,0 +1,344 @@
+controls:
+- id: DPDP-01
+  framework: DPDP:2023
+  ref: Sec. 5
+  title: Privacy notice is clear and itemised
+  intent: Data principals must receive a notice before or at collection stating the items of personal
+    data, purpose, grievance contact and rights, in clear language.
+  theme: DPDP notice and transparency
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish a versioned privacy notice covering data categories, purposes, retention, rights
+    and grievance contact, and record consent-flow screenshots.
+  crosswalk:
+  - ISO-A.5.1
+  - SOC2-CC1.1
+  - SOC2-CC5.1
+  - CSF-GV.PO-01
+  - ISO-A.5.31
+  - SOC2-CC2.1
+  - DPDP-14
+  - CSF-GV.OC-03
+  - DPDP-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-02
+  framework: DPDP:2023
+  ref: Sec. 6
+  title: Consent is free, specific, informed and withdrawable
+  intent: Consent must be obtained for specified purposes without bundling, and records of consent must
+    include purpose, timestamp and notice version.
+  theme: DPDP consent
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Capture per-purpose consent with timestamp and notice version, avoid pre-ticked consent
+    and retain consent records for audit.
+  crosswalk:
+  - ISO-A.5.31
+  - SOC2-CC2.1
+  - DPDP-01
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-03
+  framework: DPDP:2023
+  ref: Sec. 6(7), 11-12
+  title: Data principal rights are operable
+  intent: Data principals can access, correct and erase their data, and withdrawal of consent must be
+    as easy as giving it.
+  theme: DPDP data principal rights
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Provide a self-service or documented request workflow with SLA, verify identity, and log
+    access, correction and erasure actions.
+  crosswalk:
+  - ISO-A.5.16
+  - SOC2-CC6.2
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-04
+  framework: DPDP:2023
+  ref: Sec. 13
+  title: Grievance redressal is accessible
+  intent: A grievance officer or mechanism must be published and respond to data principal complaints
+    within timelines.
+  theme: DPDP rights and grievance
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish grievance officer contact in the notice, maintain a complaint log with response
+    SLA and escalate unresolved matters.
+  crosswalk:
+  - CSF-GV.OC-03
+  - ISO-A.5.31
+  - SOC2-CC2.2
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-05
+  framework: DPDP:2023
+  ref: Sec. 8(5)
+  title: Reasonable security safeguards - MFA on privileged access
+  intent: Security safeguards must protect personal data, which practically requires strong authentication
+    on systems holding it.
+  theme: DPDP security safeguards
+  severity: critical
+  owner: Cloud Platform
+  check: aws_iam.users_mfa_enabled
+  manual: false
+  evidence_source: aws_iam
+  remediation: Enforce MFA on all cloud console users and admin roles protecting personal-data environments.
+  crosswalk:
+  - ISO-A.5.14
+  - SOC2-CC6.7
+  - CSF-PR.DS-02
+  - ISO-A.5.15
+  - SOC2-CC6.3
+  - CSF-PR.AA-01
+  - ISO-A.5.17
+  - SOC2-CC6.1
+  - CSF-PR.AA-03
+  - ISO-A.5.18
+  - ISO-A.8.2
+  - ISO-A.8.3
+  - SOC2-CC6.6
+  - ISO-A.8.8
+  - SOC2-CC7.1
+  - CSF-ID.RA-01
+  - ISO-A.8.12
+  - CSF-PR.DS-01
+  - ISO-A.8.13
+  - SOC2-CC7.3
+  - SOC2-A1.2
+  - CSF-RC.RP-01
+  - ISO-A.8.20
+  - ISO-A.8.28
+  - SOC2-CC8.1
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-06
+  framework: DPDP:2023
+  ref: Sec. 8(5)
+  title: Reasonable security safeguards - encryption at rest
+  intent: Personal data stored in cloud systems must be encrypted to prevent unauthorised disclosure.
+  theme: DPDP security safeguards
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.default_encryption
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable default encryption on all S3 buckets and managed databases holding personal data,
+    using KMS keys where required.
+  crosswalk:
+  - ISO-A.8.24
+  - SOC2-CC6.1
+  - CSF-PR.DS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-07
+  framework: DPDP:2023
+  ref: Sec. 8(5)
+  title: Reasonable security safeguards - audit logging
+  intent: Access to personal data must be logged and monitored so breaches can be detected and investigated.
+  theme: DPDP security safeguards
+  severity: high
+  owner: Cloud Platform
+  check: aws_cloudtrail.logging_active
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Enable CloudTrail logging across regions and review access logs for personal-data systems.
+  crosswalk:
+  - ISO-A.8.15
+  - SOC2-CC7.2
+  - SOC2-CC7.3
+  - CSF-DE.CM-01
+  - ISO-A.8.16
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-08
+  framework: DPDP:2023
+  ref: Sec. 8(2)-(3)
+  title: Processor contracts impose instructions and safeguards
+  intent: Data fiduciaries must contract processors in writing for processing only on instructions, with
+    security safeguards and breach assistance.
+  theme: DPDP processor obligations
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Add DPDP processor clauses to vendor contracts covering instructions, confidentiality,
+    security measures, breach support and deletion.
+  crosswalk:
+  - ISO-A.5.20
+  - SOC2-CC9.2
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-09
+  framework: DPDP:2023
+  ref: Sec. 33
+  title: Breach intimation to DPB and data principals
+  intent: Personal data breaches must be notified to the Data Protection Board and affected data principals
+    without undue delay as notified.
+  theme: DPDP breach notification
+  severity: critical
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Add DPDP notification steps and templates to the incident runbook, including timeline,
+    DPB contact and affected-person communication.
+  crosswalk:
+  - ISO-A.5.5
+  - SOC2-CC7.4
+  - CSF-RS.CO-02
+  - ISO-A.5.24
+  - ISO-A.5.25
+  - SOC2-CC7.3
+  - CSF-RS.MA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-10
+  framework: DPDP:2023
+  ref: Sec. 6 & Rules
+  title: Consent manager readiness is evaluated
+  intent: Where required, the organisation should be ready to work with a registered consent manager for
+    consent collection and withdrawal.
+  theme: DPDP consent manager
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Track the current DPDP Rules status on the official MeitY/DPDP portal and assess whether
+    a consent manager integration applies to the service.
+  crosswalk:
+  - CSF-GV.OC-03
+  - ISO-A.5.31
+  - SOC2-CC2.1
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-11
+  framework: DPDP:2023
+  ref: Sec. 9
+  title: Children's data is protected
+  intent: Processing children's personal data requires verifiable parental consent and prohibits behavioural
+    tracking or targeted advertising directed at children.
+  theme: DPDP children's data
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Add age assurance and verifiable parental consent flows, disable behavioural profiling
+    for minors and record design review evidence.
+  crosswalk:
+  - CSF-PR.DS-01
+  - ISO-A.8.12
+  - SOC2-CC6.7
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-12
+  framework: DPDP:2023
+  ref: Sec. 10, 13
+  title: DPO or privacy contact is appointed
+  intent: A data protection officer or designated privacy contact is published for data principals and
+    relevant authorities.
+  theme: DPDP accountability
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Name a privacy/DPO contact in the notice, define their duties and record the appointment
+    and escalation path.
+  crosswalk:
+  - ISO-A.5.2
+  - SOC2-CC1.2
+  - CSF-GV.RR-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-13
+  framework: DPDP:2023
+  ref: Sec. 8(7)
+  title: Record-keeping and tamper-evident logs support erasure
+  intent: Processing records and audit evidence must be retained to demonstrate compliance while data
+    is erased when purpose ends or consent is withdrawn.
+  theme: DPDP record-keeping and retention
+  severity: medium
+  owner: Cloud Platform
+  check: aws_cloudtrail.log_validation
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Enable CloudTrail log integrity validation, retain processing records per schedule and
+    run deletion jobs for withdrawn consents.
+  crosswalk:
+  - ISO-A.5.33
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - CSF-PR.DS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-14
+  framework: DPDP:2023
+  ref: Sec. 6, 16
+  title: Purpose limitation and data minimisation, including transfers
+  intent: Personal data is collected only for specified purposes, limited to what is necessary, and cross-border
+    transfers are mapped against government restrictions.
+  theme: DPDP minimisation and transfers
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Map data flows and storage regions per purpose, delete unnecessary fields and review cross-border
+    transfer restrictions before enabling new regions.
+  crosswalk:
+  - ISO-A.5.8
+  - SOC2-CC8.1
+  - CSF-PR.PS-01
+  - ISO-A.5.9
+  - SOC2-CC6.1
+  - CSF-ID.AM-01
+  - ISO-A.5.12
+  - ISO-A.5.13
+  - ISO-A.5.31
+  - SOC2-CC1.1
+  - SOC2-CC2.1
+  - DPDP-01
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: DPDP-15
+  framework: DPDP:2023
+  ref: Sec. 10, 37
+  title: Significant fiduciary audit and DPIA readiness
+  intent: Significant data fiduciaries must appoint a DPO in India, conduct DPIAs and undergo periodic
+    audits.
+  theme: DPDP audit and DPIA
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Assess whether significant-fiduciary criteria apply, schedule a DPIA and an independent
+    audit if applicable, and record the determination.
+  crosswalk:
+  - CSF-GV.RR-02
+  - ISO-A.5.2
+  - SOC2-CC1.2
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

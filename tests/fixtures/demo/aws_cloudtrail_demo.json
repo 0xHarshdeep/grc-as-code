@@ -1,0 +1,27 @@
+{
+  "account_id": "444455556666",
+  "calls": [
+    "cloudtrail:DescribeTrails",
+    "cloudtrail:GetTrailStatus",
+    "cloudtrail:GetEventSelectors"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "any_trail_logging": true,
+    "trails": [
+      {
+        "cloudwatch_logs_arn_set": true,
+        "home_region": "ap-south-1",
+        "is_logging": true,
+        "is_multi_region": false,
+        "is_organization_trail": true,
+        "log_file_validation": false,
+        "name_hash": "628b49d96dcd",
+        "s3_bucket": "7dc96f776c84",
+        "s3_bucket_public": false,
+        "selectors_include_read_events": true
+      }
+    ]
+  },
+  "region": "ap-south-1"
+}

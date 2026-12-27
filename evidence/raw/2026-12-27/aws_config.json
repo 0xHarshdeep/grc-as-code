@@ -1,0 +1,37 @@
+{
+  "account_id": "111122223333",
+  "api_version": "fixture",
+  "calls": [
+    "config:DescribeConfigurationRecorders",
+    "config:DescribeConfigurationRecorderStatus",
+    "config:DescribeConfigRules",
+    "config:DescribeComplianceByConfigRule"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "recorders": [
+      {
+        "all_supported": true,
+        "include_global_resources": true,
+        "name_hash": "b80e1708501e",
+        "recording": true
+      }
+    ],
+    "rules": [
+      {
+        "compliance_type": "COMPLIANT",
+        "name_hash": "ea95cf64e92d"
+      },
+      {
+        "compliance_type": "COMPLIANT",
+        "name_hash": "65598ce2157a"
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/aws_config_clean.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "aws_config"
+}

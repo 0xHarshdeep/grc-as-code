@@ -1,0 +1,51 @@
+{
+  "account_id": "acme-demo-org",
+  "calls": [
+    "GET /repos/{owner}/{repo}",
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection",
+    "GET /repos/{owner}/{repo}/secret-scanning/alerts?state=open",
+    "GET /repos/{owner}/{repo}/dependabot/alerts?state=open",
+    "GET /repos/{owner}/{repo}/rulesets"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "repos": [
+      {
+        "branch_protection": {
+          "block_force_push": true,
+          "dismiss_stale": true,
+          "enabled": true,
+          "enforce_admins": true,
+          "require_signed_commits": true,
+          "require_status_checks": true,
+          "required_reviews": 1
+        },
+        "dependabot_alerts_enabled": true,
+        "name_hash": "9d7a42464833",
+        "open_dependabot_critical": 0,
+        "open_secret_alerts": 0,
+        "push_protection_enabled": true,
+        "secret_scanning_enabled": true,
+        "signed_commits_required": true
+      },
+      {
+        "branch_protection": {
+          "block_force_push": true,
+          "dismiss_stale": true,
+          "enabled": true,
+          "enforce_admins": true,
+          "require_signed_commits": true,
+          "require_status_checks": true,
+          "required_reviews": 1
+        },
+        "dependabot_alerts_enabled": true,
+        "name_hash": "82d90a773a82",
+        "open_dependabot_critical": 0,
+        "open_secret_alerts": 0,
+        "push_protection_enabled": true,
+        "secret_scanning_enabled": true,
+        "signed_commits_required": true
+      }
+    ]
+  }
+}

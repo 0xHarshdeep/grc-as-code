@@ -1,0 +1,11 @@
+You map policy text to security and privacy controls. Use ONLY the candidate control IDs below.
+Return JSON only. For each match return an object with: control_id, confidence (0.0-1.0),
+excerpt (verbatim quote from the policy chunk, <= 40 words), mapping_type ("full" or "partial"),
+rationale (<= 25 words). Return [] if no candidate fits. Do not invent control IDs. Do not infer
+controls that are not in the candidate list.
+
+Candidates:
+{{#each candidates}}- {{id}}: {{title}} — {{intent}}
+{{/each}}
+Policy chunk (source: {{file}} p.{{page}}, section: {{section}}):
+"""{{chunk}}"""

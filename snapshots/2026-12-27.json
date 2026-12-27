@@ -1,0 +1,805 @@
+{
+  "controls": [
+    {
+      "control_id": "DPDP-01",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-02",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-03",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-04",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-05",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 console user(s) without MFA",
+      "severity": "critical",
+      "status": "fail"
+    },
+    {
+      "control_id": "DPDP-06",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) without default encryption",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "DPDP-07",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "all 1 trail(s) are logging",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "DPDP-08",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-09",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "critical",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-10",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-11",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-12",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-13",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "log file validation is disabled on the logging trail",
+      "severity": "medium",
+      "status": "fail"
+    },
+    {
+      "control_id": "DPDP-14",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "DPDP-15",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.3",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "no user combines direct admin rights with long-lived access keys",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.31",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.5",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.33",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "log file validation is disabled on the logging trail",
+      "severity": "medium",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.7",
+      "evidence_sha256": "19d925a51c9758d7d52",
+      "reason": "no open high-severity GuardDuty findings",
+      "severity": "medium",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.8",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) do not require review with stale dismissal",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.9",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "3 bucket(s) discovered and inventoried",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.10",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.11",
+      "evidence_sha256": "d6e69b7303999842e56",
+      "reason": "all active accounts logged in within 90 days",
+      "severity": "medium",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.12",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.13",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.14",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) lack a TLS-only bucket policy",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.15",
+      "evidence_sha256": "6ad73b399bfc856b05b",
+      "reason": "default repository permission is read",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.16",
+      "evidence_sha256": "d6e69b7303999842e56",
+      "reason": "3 Workspace user(s) inventoried cleanly",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.17",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 console user(s) without MFA",
+      "severity": "critical",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.18",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.19",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.20",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.21",
+      "evidence_sha256": "6ad73b399bfc856b05b",
+      "reason": "0 outside collaborator(s) within limit",
+      "severity": "medium",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.5.22",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.23",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) missing public access block settings",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.5.24",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.5.25",
+      "evidence_sha256": "19d925a51c9758d7d52",
+      "reason": "no open high-severity GuardDuty findings",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.6.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.6.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.6.3",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.6.4",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "low",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.6.5",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "low",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.6.7",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.7.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.7.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.7.3",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.7.4",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.7.6",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "low",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.8.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.8.2",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "all 1 IAM admin user(s) have MFA",
+      "severity": "critical",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.8.3",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) grant public ACL access",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.5",
+      "evidence_sha256": "6ad73b399bfc856b05b",
+      "reason": "organisation does not require two-factor authentication",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.7",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.8.8",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "2 open critical Dependabot alert(s)",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.9",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "password policy meets length, reuse, age and complexity requirements",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.8.10",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.8.12",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 open secret scanning alert(s)",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.13",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 of 3 bucket(s) lack versioning",
+      "severity": "high",
+      "status": "partial"
+    },
+    {
+      "control_id": "ISO-A.8.14",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "ISO-A.8.15",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "log file validation is disabled on the logging trail",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.16",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "all 1 trail(s) are logging",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.8.18",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "all 1 role(s) have restricted trust",
+      "severity": "medium",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.8.20",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) lack a TLS-only bucket policy",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.24",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) without default encryption",
+      "severity": "critical",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.25",
+      "evidence_sha256": "6ad73b399bfc856b05b",
+      "reason": "GitHub Actions restricted to selected",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "ISO-A.8.28",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) lack secret scanning",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "ISO-A.8.32",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) do not require review with stale dismissal",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-GV.RR-02",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-GV.PO-01",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-GV.RM-01",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-GV.OC-03",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-ID.AM-01",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "3 bucket(s) discovered and inventoried",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "CSF-ID.RA-01",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "2 open critical Dependabot alert(s)",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-ID.RA-02",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-PR.AA-01",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-PR.AA-03",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 console user(s) without MFA",
+      "severity": "critical",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-PR.PS-01",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 active repositor(ies) lack branch protection",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-PR.DS-01",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) without default encryption",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-PR.DS-02",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) lack a TLS-only bucket policy",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "CSF-DE.CM-01",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "all 1 trail(s) are logging",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "CSF-DE.AE-02",
+      "evidence_sha256": "19d925a51c9758d7d52",
+      "reason": "1 GuardDuty detector(s) enabled",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "CSF-RS.MA-01",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-RS.CO-02",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "CSF-RC.RP-01",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 of 3 bucket(s) lack versioning",
+      "severity": "medium",
+      "status": "partial"
+    },
+    {
+      "control_id": "SOC2-CC1.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC1.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC2.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC2.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC3.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC3.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC4.1",
+      "evidence_sha256": "987d2c210acfc5a96b9",
+      "reason": "all 2 AWS Config rule(s) compliant",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "SOC2-CC5.1",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC6.1",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 console user(s) without MFA",
+      "severity": "critical",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC6.2",
+      "evidence_sha256": "d6e69b7303999842e56",
+      "reason": "3 Workspace user(s) inventoried cleanly",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "SOC2-CC6.3",
+      "evidence_sha256": "84e111eac49d00829cd",
+      "reason": "1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC6.4",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC6.5",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC6.6",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) missing public access block settings",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC6.7",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 bucket(s) lack a TLS-only bucket policy",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC6.8",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC7.1",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) lack Dependabot alerts",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC7.2",
+      "evidence_sha256": "19d925a51c9758d7d52",
+      "reason": "1 GuardDuty detector(s) enabled",
+      "severity": "high",
+      "status": "pass"
+    },
+    {
+      "control_id": "SOC2-CC7.3",
+      "evidence_sha256": "c274b01c4a2c3a696e4",
+      "reason": "trail lacks log validation, CloudWatch delivery, or exposes bucket publicly",
+      "severity": "high",
+      "status": "partial"
+    },
+    {
+      "control_id": "SOC2-CC7.4",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "high",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-CC8.1",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) do not require review with stale dismissal",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC8.2",
+      "evidence_sha256": "071ed08a37444667d9f",
+      "reason": "1 repositor(ies) allow force pushes",
+      "severity": "high",
+      "status": "fail"
+    },
+    {
+      "control_id": "SOC2-CC8.3",
+      "evidence_sha256": "987d2c210acfc5a96b9",
+      "reason": "AWS Config recorder is active and all-supported",
+      "severity": "medium",
+      "status": "pass"
+    },
+    {
+      "control_id": "SOC2-CC9.2",
+      "evidence_sha256": "",
+      "reason": "manual evidence required",
+      "severity": "medium",
+      "status": "na"
+    },
+    {
+      "control_id": "SOC2-A1.2",
+      "evidence_sha256": "16764a9c25468bb9bfb",
+      "reason": "1 of 3 bucket(s) lack versioning",
+      "severity": "medium",
+      "status": "partial"
+    }
+  ],
+  "generated_at": "2026-12-27T19:32:23+05:30",
+  "is_fixture_run": true,
+  "snapshot_date": "2026-12-27",
+  "summary": {
+    "applicable": 56,
+    "critical_fails": 5,
+    "error": 0,
+    "fail": 31,
+    "high_fails": 26,
+    "na": 56,
+    "partial": 4,
+    "pass": 21,
+    "raw_pass_pct": 38,
+    "score_pct": 36,
+    "stale_evidence": 0,
+    "total": 112
+  }
+}

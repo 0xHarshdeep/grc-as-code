@@ -1,0 +1,103 @@
+controls:
+- id: ISO-A.6.1
+  framework: ISO27001:2022
+  ref: A.6.1
+  title: Personnel screening is performed before access
+  intent: Background and reference checks proportionate to role sensitivity and applicable law must be
+    completed before granting access.
+  theme: People controls
+  severity: medium
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Define screened-role criteria, complete checks before account creation and retain results
+    in HR records with lawful basis documented.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.6.2
+  framework: ISO27001:2022
+  ref: A.6.2
+  title: Employment terms include security responsibilities
+  intent: Employment contracts and contractor agreements must state security, confidentiality and acceptable-use
+    obligations.
+  theme: People controls
+  severity: medium
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Add a security responsibilities clause to offer letters and contractor agreements, and
+    verify signed copies during onboarding.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.6.3
+  framework: ISO27001:2022
+  ref: A.6.3
+  title: Security awareness and privacy training is completed
+  intent: Staff must receive regular role-relevant training on security, privacy, phishing, incident reporting
+    and duty-of-care obligations.
+  theme: People controls
+  severity: medium
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Run onboarding and annual training, record completion per employee and include DPDP obligations
+    such as grievance handling and breach reporting.
+  crosswalk:
+  - SOC2-CC2.2
+  - CSF-GV.RR-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.6.4
+  framework: ISO27001:2022
+  ref: A.6.4
+  title: Disciplinary process for security violations exists
+  intent: A documented process ensures breaches of security policy are handled consistently and proportionately.
+  theme: People controls
+  severity: low
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Reference the disciplinary process in the security policy and retain evidence that employees
+    acknowledged it.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.6.5
+  framework: ISO27001:2022
+  ref: A.6.5
+  title: Security duties persist after role termination
+  intent: Former staff must remain bound by confidentiality and data-handling obligations after leaving.
+  theme: People controls
+  severity: low
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Include surviving confidentiality and data-return clauses in employment and contractor
+    agreements, and review them with legal counsel.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.6.7
+  framework: ISO27001:2022
+  ref: A.6.7
+  title: Remote working is controlled
+  intent: Remote access to systems and personal data must follow defined rules on secure devices, MFA,
+    network hygiene and data handling outside the office.
+  theme: People controls
+  severity: medium
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish a remote-working standard covering managed devices, MFA, approved collaboration
+    tools and prohibition of local storage of personal data.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

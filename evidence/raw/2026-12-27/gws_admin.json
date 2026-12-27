@@ -1,0 +1,53 @@
+{
+  "account_id": "admin@acme-demo.example",
+  "api_version": "fixture",
+  "calls": [
+    "admin.directory.users.list",
+    "admin.directory.roles.list",
+    "admin.directory.roleAssignments.list"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "recovery_options_set": true,
+    "roles": [
+      {
+        "assignments_count": 5,
+        "role_name": "Super Admin"
+      },
+      {
+        "assignments_count": 1,
+        "role_name": "User Management Admin"
+      }
+    ],
+    "super_admin_count": 5,
+    "users": [
+      {
+        "id_hash": "711430f6164e",
+        "is_2sv_enrolled": true,
+        "is_admin": true,
+        "last_login_days": 1,
+        "suspended": false
+      },
+      {
+        "id_hash": "4d2f4b668cfc",
+        "is_2sv_enrolled": false,
+        "is_admin": false,
+        "last_login_days": 10,
+        "suspended": false
+      },
+      {
+        "id_hash": "3921871aa088",
+        "is_2sv_enrolled": true,
+        "is_admin": false,
+        "last_login_days": 120,
+        "suspended": true
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/gws_demo.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "gws_admin"
+}

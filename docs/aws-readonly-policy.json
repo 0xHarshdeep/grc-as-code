@@ -1,0 +1,63 @@
+# Read-only AWS permissions (least privilege)
+
+The live AWS connectors only call list/describe/get metadata APIs. Attach this
+policy to a read-only IAM role assumed via OIDC (`AWS_ROLE_ARN`) or a dedicated
+profile (`AWS_PROFILE`). No write actions are requested.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyIdentityInventory",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity",
+        "iam:ListUsers",
+        "iam:ListMFADevices",
+        "iam:ListAccessKeys",
+        "iam:ListAttachedUserPolicies",
+        "iam:ListRoles",
+        "iam:GetAccountSummary",
+        "iam:GetAccountPasswordPolicy"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyStorageConfiguration",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetEncryptionConfiguration",
+        "s3:GetBucketVersioning",
+        "s3:GetBucketPolicy",
+        "s3:GetBucketAcl",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadOnlyAuditConfiguration",
+      "Effect": "Allow",
+      "Action": [
+        "cloudtrail:DescribeTrails",
+        "cloudtrail:GetTrailStatus",
+        "cloudtrail:GetEventSelectors",
+        "guardduty:ListDetectors",
+        "guardduty:GetDetector",
+        "guardduty:ListFindings",
+        "config:DescribeConfigurationRecorders",
+        "config:DescribeConfigurationRecorderStatus",
+        "config:DescribeConfigRules",
+        "config:DescribeComplianceByConfigRule"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+Note: these are the actions the live connector code intends to call. Live mode
+was not run against a real account in this build (see README "What was NOT
+run"); validate the policy with IAM Access Analyzer before using it.

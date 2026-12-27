@@ -1,0 +1,2790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRC Readiness Report — 2026-12-27</title>
+<style>/* Self-contained report stylesheet. No external fonts or scripts. */
+:root {
+  --ink: #18212b;
+  --muted: #596575;
+  --line: #d7dde5;
+  --bg: #ffffff;
+  --soft: #f4f6f9;
+  --pass: #156b3c;
+  --pass-bg: #e6f4ec;
+  --fail: #a3231c;
+  --fail-bg: #fbeae8;
+  --partial: #8a5a00;
+  --partial-bg: #fdf3d7;
+  --na: #596575;
+  --na-bg: #eef1f5;
+  --error: #5f1d8c;
+  --error-bg: #f3e8ff;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 24px 28px 56px;
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.45em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.35rem; padding-top: 12px; border-top: 2px solid var(--ink); }
+h3 { font-size: 1.05rem; }
+p { margin: 0.45em 0 0.8em; }
+a { color: #0b5cad; }
+code { background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 1px 4px; font-size: 0.86em; word-break: break-all; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 0.88rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 600; position: sticky; top: 0; }
+tbody tr:nth-child(even) { background: #fbfcfd; }
+tr.row-na { color: var(--muted); }
+tr.row-na td { opacity: 0.78; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.right { text-align: right; }
+.nowrap { white-space: nowrap; }
+
+.cover { border-bottom: 4px solid var(--ink); padding-bottom: 18px; margin-bottom: 18px; }
+.cover .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+.cover .scope { font-size: 1.02rem; max-width: 820px; }
+.cover .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 18px; margin: 12px 0; font-size: 0.88rem; }
+.cover .facts div { border-left: 3px solid var(--line); padding-left: 8px; }
+.disclaimer { background: var(--soft); border: 1px solid var(--line); padding: 8px 12px; border-radius: 4px; font-size: 0.88rem; }
+
+.banner { padding: 12px 16px; border-radius: 4px; margin: 14px 0; font-size: 0.92rem; }
+.banner-fixture { background: #fff4d6; border: 2px solid #9a6700; color: #4d3300; }
+.banner strong { margin-right: 4px; }
+
+.toc { margin: 14px 0 8px; padding: 10px 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; }
+.toc ol { margin: 4px 0 0; padding-left: 20px; column-count: 2; column-gap: 28px; }
+@media (max-width: 640px) { .toc ol { column-count: 1; } body { padding: 14px; } }
+
+section { margin-top: 26px; }
+.grid { display: grid; gap: 12px; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; background: #fff; }
+.card h3 { margin-bottom: 4px; }
+.stat { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.kpi { border: 1px solid var(--line); border-left: 4px solid var(--ink); padding: 8px 12px; border-radius: 3px; }
+.kpi .n { font-size: 1.45rem; font-weight: 700; }
+.kpi .l { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.headline { font-size: 1.12rem; font-weight: 600; margin: 8px 0 14px; }
+
+.finding-list { list-style: none; padding: 0; margin: 8px 0 4px; }
+.finding-list > li { border: 1px solid var(--line); border-left: 4px solid var(--fail); border-radius: 3px; padding: 10px 12px; margin-bottom: 8px; }
+.finding-list .meta { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 5px; }
+.footnotes { font-size: 0.82rem; color: var(--muted); padding-left: 20px; }
+
+.badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.badge-pass { color: var(--pass); background: var(--pass-bg); border-color: #9fd3b6; }
+.badge-fail { color: var(--fail); background: var(--fail-bg); border-color: #e3a9a3; }
+.badge-partial { color: var(--partial); background: var(--partial-bg); border-color: #e3c26a; }
+.badge-na { color: var(--na); background: var(--na-bg); border-color: #c3ccd7; }
+.badge-error { color: var(--error); background: var(--error-bg); border-color: #c9a6e6; }
+
+.bar { display: flex; width: 100%; height: 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; margin: 6px 0; }
+.bar span { display: block; height: 100%; }
+.bar-pass { background: #2e9e5b; }
+.bar-partial { background: #d9a300; }
+.bar-fail { background: #c94a40; }
+.bar-na { background: #b8c2cf; }
+.bar-error { background: #8c4bc7; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.78rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+
+.scorecard { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.scorecard .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.scorecard .score { font-weight: 700; white-space: nowrap; }
+.scorecard .nums { font-size: 0.82rem; color: var(--muted); }
+.scorecard ul.gaps { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; }
+.scorecard ul.gaps li { margin-bottom: 2px; }
+
+.sev { font-weight: 600; text-transform: capitalize; }
+.sev-critical { color: #8f1d14; }
+.sev-high { color: #a34a00; }
+.sev-medium { color: #6b5a00; }
+.sev-low { color: #41505f; }
+
+.evidence-link { font-size: 0.8rem; }
+.hash { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.76rem; color: var(--muted); }
+
+.trend-svg { width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+.method dt { font-weight: 600; margin-top: 8px; }
+.method dd { margin: 2px 0 0 0; }
+
+footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+
+@media print {
+  @page { size: A4; margin: 13mm; }
+  body { max-width: none; padding: 0; font-size: 9.5pt; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 13pt; break-after: avoid; }
+  h3 { font-size: 11pt; break-after: avoid; }
+  .cover { break-after: page; }
+  .card, .scorecard, .kpi, .finding-list > li, tr, .banner { break-inside: avoid; }
+  table { font-size: 8pt; }
+  thead { display: table-header-group; }
+  a { color: inherit; text-decoration: none; }
+  .no-print { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="cover" id="top">
+  <div class="kicker">GRC-as-Code · Readiness report</div>
+  <h1>GRC Readiness Report — 2026-12-27</h1>
+  <p class="scope">Readiness assessment of the configured environment — not an audit opinion. 112 controls across ISO/IEC 27001:2022, SOC 2 TSC, India DPDP Act 2023 and NIST CSF 2.0.</p>
+  <div class="facts">
+    <div><strong>Snapshot date:</strong> 2026-12-27</div>
+    <div><strong>Report generated from run:</strong> 2026-12-27T19:32:23+05:30</div>
+    <div><strong>Assessment window:</strong> single snapshot 2026-12-27 (no multi-day window); evidence collected at run time</div>
+    <div><strong>Data sources:</strong> 8 evidence source(s)</div>
+  </div>
+  <p class="disclaimer">Readiness and gap assessment only. Not an audit, certification or legal advice. Source data is clearly labelled offline fixture data; no live account was connected.</p>
+</header>
+
+<div class="banner banner-fixture" role="alert">
+  <strong>FIXTURE DATA — not live evidence.</strong>
+  This report was built from clearly labelled offline fixture files in
+  <code>tests/fixtures/</code> (profile: demo).
+  No AWS, GitHub, Google Workspace or Microsoft 365 account was connected.
+  Counts and findings describe the fixture bundle only.
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#executive-summary">Executive summary</a></li>
+    <li><a href="#scorecards">Per-theme scorecards</a></li>
+    <li><a href="#gap-register">Gap register</a></li>
+    <li><a href="#evidence-detail">Control matrix &amp; evidence detail</a></li>
+    <li><a href="#trend">Trend over time</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="executive-summary">
+  <h2>1. Executive summary</h2>
+  <p class="headline">
+    21 of 56 applicable controls are passing
+    (36% weighted)
+    · 5 critical and 26 high gap(s) open
+    · 56 manual evidence request(s) open
+  </p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">21</div><div class="l">Pass</div></div>
+    <div class="kpi"><div class="n">4</div><div class="l">Partial</div></div>
+    <div class="kpi"><div class="n">31</div><div class="l">Fail</div></div>
+    <div class="kpi"><div class="n">56</div><div class="l">N/A (incl. manual)</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Error</div></div>
+    <div class="kpi"><div class="n">36%</div><div class="l">Weighted score</div></div>
+  </div>
+  <p class="small muted">
+    Denominator: 56 applicable of 112 catalogue controls.
+    Weighted score = 59 / 165 severity-weighted points
+    (critical=4, high=3, medium=2, low=1; <code>na</code> excluded). Raw pass rate:
+    38%.
+  </p>
+
+  <h3>Top risky findings</h3>
+  <ol class="finding-list">
+    <li>
+      <strong>Users, services and hardware are authenticated</strong> — Authentication mechanisms such as MFA confirm identity before access to systems and data.
+      <span class="meta">
+        Owner: Cloud Platform · Severity: <span class="sev sev-critical">critical</span>
+        · Status: ✗ Fail
+        · Current gap: 1 console user(s) without MFA
+        <sup><a href="#fn-1" aria-label="see control code footnote 1">1</a></sup>
+      </span>
+    </li>
+    <li>
+      <strong>Reasonable security safeguards - MFA on privileged access</strong> — Security safeguards must protect personal data, which practically requires strong authentication on systems holding it.
+      <span class="meta">
+        Owner: Cloud Platform · Severity: <span class="sev sev-critical">critical</span>
+        · Status: ✗ Fail
+        · Current gap: 1 console user(s) without MFA
+        <sup><a href="#fn-2" aria-label="see control code footnote 2">2</a></sup>
+      </span>
+    </li>
+    <li>
+      <strong>Authentication information is controlled and MFA is enforced</strong> — Credentials must not be shared or exposed, and console access must require a second factor so a stolen password alone is insufficient.
+      <span class="meta">
+        Owner: Cloud Platform · Severity: <span class="sev sev-critical">critical</span>
+        · Status: ✗ Fail
+        · Current gap: 1 console user(s) without MFA
+        <sup><a href="#fn-3" aria-label="see control code footnote 3">3</a></sup>
+      </span>
+    </li>
+  </ol>
+  <ol class="footnotes">
+    <li id="fn-1">CSF-PR.AA-03 (NIST:CSF2.0 PR.AA-03) · crosswalk: ISO-A.5.17, SOC2-CC6.1, DPDP-05, ISO-A.8.2 · <a href="#control-csf-pr-aa-03">full matrix row</a></li>
+    <li id="fn-2">DPDP-05 (DPDP:2023 Sec. 8(5)) · crosswalk: ISO-A.5.14, SOC2-CC6.7, CSF-PR.DS-02, ISO-A.5.15, SOC2-CC6.3, CSF-PR.AA-01, ISO-A.5.17, SOC2-CC6.1, CSF-PR.AA-03, ISO-A.5.18, ISO-A.8.2, ISO-A.8.3, SOC2-CC6.6, ISO-A.8.8, SOC2-CC7.1, CSF-ID.RA-01, ISO-A.8.12, CSF-PR.DS-01, ISO-A.8.13, SOC2-CC7.3, SOC2-A1.2, CSF-RC.RP-01, ISO-A.8.20, ISO-A.8.28, SOC2-CC8.1, CSF-PR.PS-01 · <a href="#control-dpdp-05">full matrix row</a></li>
+    <li id="fn-3">ISO-A.5.17 (ISO27001:2022 A.5.17) · crosswalk: SOC2-CC6.1, DPDP-05, CSF-PR.AA-03 · <a href="#control-iso-a-5-17">full matrix row</a></li>
+  </ol>
+
+  <h3>What changed since the previous snapshot</h3>
+  <p>No earlier snapshot exists for this date — this report is the baseline.</p>
+
+  <h3>Framework coverage</h3>
+  <div class="grid grid-2">
+    <div class="scorecard">
+      <div class="head">
+        <h3>ISO27001:2022</h3>
+        <span class="score">42%</span>
+      </div>
+      <div class="nums">13 pass · 1 partial · 15 fail · 26 na · 0 error — 29/55 applicable</div>
+      <div class="bar" role="img" aria-label="ISO27001:2022 status distribution">
+<span class="bar-pass" style="width: 23.6%" title="Pass 13"></span><span class="bar-partial" style="width: 1.8%" title="Partial 1"></span><span class="bar-fail" style="width: 27.3%" title="Fail 15"></span><span class="bar-na" style="width: 47.3%" title="N/A 26"></span>      </div>
+      <div class="small muted">2 critical gap(s) · 13 high gap(s)</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC2:TSC</h3>
+        <span class="score">29%</span>
+      </div>
+      <div class="nums">4 pass · 2 partial · 7 fail · 12 na · 0 error — 13/25 applicable</div>
+      <div class="bar" role="img" aria-label="SOC2:TSC status distribution">
+<span class="bar-pass" style="width: 16.0%" title="Pass 4"></span><span class="bar-partial" style="width: 8.0%" title="Partial 2"></span><span class="bar-fail" style="width: 28.0%" title="Fail 7"></span><span class="bar-na" style="width: 48.0%" title="N/A 12"></span>      </div>
+      <div class="small muted">1 critical gap(s) · 7 high gap(s)</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP:2023</h3>
+        <span class="score">25%</span>
+      </div>
+      <div class="nums">1 pass · 0 partial · 3 fail · 11 na · 0 error — 4/15 applicable</div>
+      <div class="bar" role="img" aria-label="DPDP:2023 status distribution">
+<span class="bar-pass" style="width: 6.7%" title="Pass 1"></span><span class="bar-fail" style="width: 20.0%" title="Fail 3"></span><span class="bar-na" style="width: 73.3%" title="N/A 11"></span>      </div>
+      <div class="small muted">1 critical gap(s) · 1 high gap(s)</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>NIST:CSF2.0</h3>
+        <span class="score">30%</span>
+      </div>
+      <div class="nums">3 pass · 1 partial · 6 fail · 7 na · 0 error — 10/17 applicable</div>
+      <div class="bar" role="img" aria-label="NIST:CSF2.0 status distribution">
+<span class="bar-pass" style="width: 17.6%" title="Pass 3"></span><span class="bar-partial" style="width: 5.9%" title="Partial 1"></span><span class="bar-fail" style="width: 35.3%" title="Fail 6"></span><span class="bar-na" style="width: 41.2%" title="N/A 7"></span>      </div>
+      <div class="small muted">1 critical gap(s) · 5 high gap(s)</div>
+    </div>
+  </div>
+  <h3>Scope and limitations</h3>
+  <ul class="small">
+    <li>Readiness and gap assessment only — <strong>not an audit opinion, certification or legal advice</strong>.</li>
+    <li>56 manual-only control(s) return <code>na</code> ("manual evidence required") until human evidence is uploaded; they are excluded from the score.</li>
+    <li>0 control(s) returned <code>error</code>; an error is never counted as a pass.</li>
+    <li>Evidence is offline fixture data authored for this project; no live cloud or SaaS account was connected.</li>
+    <li>DPDP control wording is a technical readiness checklist; verify current DPDP Rules status on the official MeitY / DPDP portal. Not legal advice.</li>
+    <li>Evidence older than the freshness window (default 26 h) downgrades <code>pass</code> to <code>partial</code>; 0 control(s) were marked stale in this run.</li>
+  </ul>
+</section><section id="scorecards">
+  <h2>2. Per-theme scorecards</h2>
+  <p class="small muted">Each card shows pass/applicable counts, the weighted score, a stacked status bar, and up to three highest-severity open gaps. <code>na</code> controls (mostly manual evidence requests) are shown but excluded from the score.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:#2e9e5b"></i>Pass</span>
+    <span><i style="background:#d9a300"></i>Partial</span>
+    <span><i style="background:#c94a40"></i>Fail</span>
+    <span><i style="background:#b8c2cf"></i>N/A</span>
+    <span><i style="background:#8c4bc7"></i>Error</span>
+  </div>
+  <div class="grid grid-3">
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Detect (DE)</h3>
+        <span class="score">100%</span>
+      </div>
+      <div class="nums">2/2 applicable passing · 2 total</div>
+      <div class="bar" role="img" aria-label="CSF Detect (DE) status distribution: 2 pass, 0 partial, 0 fail, 0 na, 0 error">
+<span class="bar-pass" style="width: 100.0%" title="Pass 2"></span>      </div>
+      <div class="nums">
+        2 pass · 0 partial · 0 fail
+      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Govern (GV)</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 4 total</div>
+      <div class="bar" role="img" aria-label="CSF Govern (GV) status distribution: 0 pass, 0 partial, 0 fail, 4 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 4"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 4 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Identify (ID)</h3>
+        <span class="score">50%</span>
+      </div>
+      <div class="nums">1/2 applicable passing · 3 total</div>
+      <div class="bar" role="img" aria-label="CSF Identify (ID) status distribution: 1 pass, 0 partial, 1 fail, 1 na, 0 error">
+<span class="bar-pass" style="width: 33.3%" title="Pass 1"></span><span class="bar-fail" style="width: 33.3%" title="Fail 1"></span><span class="bar-na" style="width: 33.3%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        1 pass · 0 partial · 1 fail
+ · 1 na        · <span class="sev-critical">0 critical</span> / <span class="sev-high">1 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-csf-id-ra-01">CSF-ID.RA-01</a> — Vulnerabilities in assets are identified <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Protect (PR)</h3>
+        <span class="score">0%</span>
+      </div>
+      <div class="nums">0/5 applicable passing · 5 total</div>
+      <div class="bar" role="img" aria-label="CSF Protect (PR) status distribution: 0 pass, 0 partial, 5 fail, 0 na, 0 error">
+<span class="bar-fail" style="width: 100.0%" title="Fail 5"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 5 fail
+        · <span class="sev-critical">1 critical</span> / <span class="sev-high">4 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-csf-pr-aa-03">CSF-PR.AA-03</a> — Users, services and hardware are authenticated <span class="sev sev-critical">(critical, fail)</span></li>
+        <li><a href="#control-csf-pr-aa-01">CSF-PR.AA-01</a> — Identities and credentials are managed <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-csf-pr-ds-01">CSF-PR.DS-01</a> — Data-at-rest is protected <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+      <div class="small muted">+ 2 more open gap(s) in the <a href="#gap-register">gap register</a>.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Recover (RC)</h3>
+        <span class="score">0%</span>
+      </div>
+      <div class="nums">0/1 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="CSF Recover (RC) status distribution: 0 pass, 1 partial, 0 fail, 0 na, 0 error">
+<span class="bar-partial" style="width: 100.0%" title="Partial 1"></span>      </div>
+      <div class="nums">
+        0 pass · 1 partial · 0 fail
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-csf-rc-rp-01">CSF-RC.RP-01</a> — Recovery plan is executed after an incident <span class="sev sev-medium">(medium, partial)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>CSF Respond (RS)</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 2 total</div>
+      <div class="bar" role="img" aria-label="CSF Respond (RS) status distribution: 0 pass, 0 partial, 0 fail, 2 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 2"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 2 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP accountability</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP accountability status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP audit and DPIA</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP audit and DPIA status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP breach notification</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP breach notification status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP children&#39;s data</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP children&#39;s data status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP consent</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP consent status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP consent manager</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP consent manager status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP data principal rights</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP data principal rights status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP minimisation and transfers</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP minimisation and transfers status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP notice and transparency</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP notice and transparency status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP processor obligations</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP processor obligations status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP record-keeping and retention</h3>
+        <span class="score">0%</span>
+      </div>
+      <div class="nums">0/1 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP record-keeping and retention status distribution: 0 pass, 0 partial, 1 fail, 0 na, 0 error">
+<span class="bar-fail" style="width: 100.0%" title="Fail 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 1 fail
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-dpdp-13">DPDP-13</a> — Record-keeping and tamper-evident logs support erasure <span class="sev sev-medium">(medium, fail)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP rights and grievance</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="DPDP rights and grievance status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>DPDP security safeguards</h3>
+        <span class="score">30%</span>
+      </div>
+      <div class="nums">1/3 applicable passing · 3 total</div>
+      <div class="bar" role="img" aria-label="DPDP security safeguards status distribution: 1 pass, 0 partial, 2 fail, 0 na, 0 error">
+<span class="bar-pass" style="width: 33.3%" title="Pass 1"></span><span class="bar-fail" style="width: 66.7%" title="Fail 2"></span>      </div>
+      <div class="nums">
+        1 pass · 0 partial · 2 fail
+        · <span class="sev-critical">1 critical</span> / <span class="sev-high">1 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-dpdp-05">DPDP-05</a> — Reasonable security safeguards - MFA on privileged access <span class="sev sev-critical">(critical, fail)</span></li>
+        <li><a href="#control-dpdp-06">DPDP-06</a> — Reasonable security safeguards - encryption at rest <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>Organisational controls</h3>
+        <span class="score">54%</span>
+      </div>
+      <div class="nums">8/14 applicable passing · 25 total</div>
+      <div class="bar" role="img" aria-label="Organisational controls status distribution: 8 pass, 0 partial, 6 fail, 11 na, 0 error">
+<span class="bar-pass" style="width: 32.0%" title="Pass 8"></span><span class="bar-fail" style="width: 24.0%" title="Fail 6"></span><span class="bar-na" style="width: 44.0%" title="N/A 11"></span>      </div>
+      <div class="nums">
+        8 pass · 0 partial · 6 fail
+ · 11 na        · <span class="sev-critical">1 critical</span> / <span class="sev-high">4 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-iso-a-5-17">ISO-A.5.17</a> — Authentication information is controlled and MFA is enforced <span class="sev sev-critical">(critical, fail)</span></li>
+        <li><a href="#control-iso-a-5-14">ISO-A.5.14</a> — Data transfer is restricted to protected channels <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-iso-a-5-18">ISO-A.5.18</a> — Access rights are granted and reviewed on least privilege <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+      <div class="small muted">+ 3 more open gap(s) in the <a href="#gap-register">gap register</a>.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>People controls</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 6 total</div>
+      <div class="bar" role="img" aria-label="People controls status distribution: 0 pass, 0 partial, 0 fail, 6 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 6"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 6 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>Physical controls</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 5 total</div>
+      <div class="bar" role="img" aria-label="Physical controls status distribution: 0 pass, 0 partial, 0 fail, 5 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 5"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 5 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 CC6 logical access</h3>
+        <span class="score">19%</span>
+      </div>
+      <div class="nums">1/5 applicable passing · 8 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 CC6 logical access status distribution: 1 pass, 0 partial, 4 fail, 3 na, 0 error">
+<span class="bar-pass" style="width: 12.5%" title="Pass 1"></span><span class="bar-fail" style="width: 50.0%" title="Fail 4"></span><span class="bar-na" style="width: 37.5%" title="N/A 3"></span>      </div>
+      <div class="nums">
+        1 pass · 0 partial · 4 fail
+ · 3 na        · <span class="sev-critical">1 critical</span> / <span class="sev-high">3 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-soc2-cc6-1">SOC2-CC6.1</a> — Logical access security software and infrastructure is deployed <span class="sev sev-critical">(critical, fail)</span></li>
+        <li><a href="#control-soc2-cc6-3">SOC2-CC6.3</a> — Role-based access limits permissions to duties <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-soc2-cc6-6">SOC2-CC6.6</a> — Logical access boundaries protect against external threats <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+      <div class="small muted">+ 1 more open gap(s) in the <a href="#gap-register">gap register</a>.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 CC7 operations</h3>
+        <span class="score">33%</span>
+      </div>
+      <div class="nums">1/3 applicable passing · 4 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 CC7 operations status distribution: 1 pass, 1 partial, 1 fail, 1 na, 0 error">
+<span class="bar-pass" style="width: 25.0%" title="Pass 1"></span><span class="bar-partial" style="width: 25.0%" title="Partial 1"></span><span class="bar-fail" style="width: 25.0%" title="Fail 1"></span><span class="bar-na" style="width: 25.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        1 pass · 1 partial · 1 fail
+ · 1 na        · <span class="sev-critical">0 critical</span> / <span class="sev-high">2 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-soc2-cc7-1">SOC2-CC7.1</a> — Configuration and vulnerability detection is operating <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-soc2-cc7-3">SOC2-CC7.3</a> — Security events are evaluated <span class="sev sev-high">(high, partial)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 CC8 change management</h3>
+        <span class="score">25%</span>
+      </div>
+      <div class="nums">1/3 applicable passing · 3 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 CC8 change management status distribution: 1 pass, 0 partial, 2 fail, 0 na, 0 error">
+<span class="bar-pass" style="width: 33.3%" title="Pass 1"></span><span class="bar-fail" style="width: 66.7%" title="Fail 2"></span>      </div>
+      <div class="nums">
+        1 pass · 0 partial · 2 fail
+        · <span class="sev-critical">0 critical</span> / <span class="sev-high">2 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-soc2-cc8-1">SOC2-CC8.1</a> — Changes are authorised, tested and approved <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-soc2-cc8-2">SOC2-CC8.2</a> — Emergency and unauthorised changes are prevented <span class="sev sev-high">(high, fail)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 CC9 risk and vendor</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 CC9 risk and vendor status distribution: 0 pass, 0 partial, 0 fail, 1 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 1"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 1 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 availability</h3>
+        <span class="score">0%</span>
+      </div>
+      <div class="nums">0/1 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 availability status distribution: 0 pass, 1 partial, 0 fail, 0 na, 0 error">
+<span class="bar-partial" style="width: 100.0%" title="Partial 1"></span>      </div>
+      <div class="nums">
+        0 pass · 1 partial · 0 fail
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-soc2-a1-2">SOC2-A1.2</a> — Availability recovery mechanisms exist <span class="sev sev-medium">(medium, partial)</span></li>
+      </ul>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 governance</h3>
+        <span class="score">—%</span>
+      </div>
+      <div class="nums">0/0 applicable passing · 7 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 governance status distribution: 0 pass, 0 partial, 0 fail, 7 na, 0 error">
+<span class="bar-na" style="width: 100.0%" title="N/A 7"></span>      </div>
+      <div class="nums">
+        0 pass · 0 partial · 0 fail
+ · 7 na      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>SOC 2 operations</h3>
+        <span class="score">100%</span>
+      </div>
+      <div class="nums">1/1 applicable passing · 1 total</div>
+      <div class="bar" role="img" aria-label="SOC 2 operations status distribution: 1 pass, 0 partial, 0 fail, 0 na, 0 error">
+<span class="bar-pass" style="width: 100.0%" title="Pass 1"></span>      </div>
+      <div class="nums">
+        1 pass · 0 partial · 0 fail
+      </div>
+      <div class="small muted">No open gaps.</div>
+    </div>
+    <div class="scorecard">
+      <div class="head">
+        <h3>Technological controls</h3>
+        <span class="score">33%</span>
+      </div>
+      <div class="nums">5/15 applicable passing · 19 total</div>
+      <div class="bar" role="img" aria-label="Technological controls status distribution: 5 pass, 1 partial, 9 fail, 4 na, 0 error">
+<span class="bar-pass" style="width: 26.3%" title="Pass 5"></span><span class="bar-partial" style="width: 5.3%" title="Partial 1"></span><span class="bar-fail" style="width: 47.4%" title="Fail 9"></span><span class="bar-na" style="width: 21.1%" title="N/A 4"></span>      </div>
+      <div class="nums">
+        5 pass · 1 partial · 9 fail
+ · 4 na        · <span class="sev-critical">1 critical</span> / <span class="sev-high">9 high</span> gaps
+      </div>
+      <ul class="gaps">
+        <li><a href="#control-iso-a-8-24">ISO-A.8.24</a> — Cryptography protects data at rest and in transit <span class="sev sev-critical">(critical, fail)</span></li>
+        <li><a href="#control-iso-a-8-12">ISO-A.8.12</a> — Data leakage prevention is applied to egress <span class="sev sev-high">(high, fail)</span></li>
+        <li><a href="#control-iso-a-8-13">ISO-A.8.13</a> — Information backup supports recovery <span class="sev sev-high">(high, partial)</span></li>
+      </ul>
+      <div class="small muted">+ 7 more open gap(s) in the <a href="#gap-register">gap register</a>.</div>
+    </div>
+  </div>
+</section><section id="gap-register">
+  <h2>3. Gap register</h2>
+  <p class="small muted">Actionable open findings (<code>fail</code> and <code>partial</code>), sorted by severity then status. Evidence links point to the raw JSON under <code>evidence/raw/2026-12-27/</code> (or the manual evidence folder) and show the first bytes of its SHA-256. First seen / last changed come from committed snapshots (this run when no history exists).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Framework ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Evidence</th>
+        <th>Remediation</th>
+        <th>First seen / last changed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-pr-aa-03"><code>CSF-PR.AA-03</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">PR.AA-03</span></td>
+        <td><strong>Users, services and hardware are authenticated</strong><div class="small muted">1 console user(s) without MFA</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Enforce MFA for all console users and admin roles, and monitor for credentials without a second factor.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-dpdp-05"><code>DPDP-05</code></a></td>
+        <td class="nowrap">DPDP:2023<br><span class="small muted">Sec. 8(5)</span></td>
+        <td><strong>Reasonable security safeguards - MFA on privileged access</strong><div class="small muted">1 console user(s) without MFA</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Enforce MFA on all cloud console users and admin roles protecting personal-data environments.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-17"><code>ISO-A.5.17</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.17</span></td>
+        <td><strong>Authentication information is controlled and MFA is enforced</strong><div class="small muted">1 console user(s) without MFA</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Enable MFA for every console user in IAM and enforce it with an IAM policy that denies all actions except MFA management until a second factor is present.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-24"><code>ISO-A.8.24</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.24</span></td>
+        <td><strong>Cryptography protects data at rest and in transit</strong><div class="small muted">1 bucket(s) without default encryption</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable default server-side encryption on every S3 bucket, prefer KMS customer-managed keys for sensitive data and document key rotation.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc6-1"><code>SOC2-CC6.1</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC6.1</span></td>
+        <td><strong>Logical access security software and infrastructure is deployed</strong><div class="small muted">1 console user(s) without MFA</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Enforce MFA for all console users, restrict admin access and review authentication configuration quarterly.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-id-ra-01"><code>CSF-ID.RA-01</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">ID.RA-01</span></td>
+        <td><strong>Vulnerabilities in assets are identified</strong><div class="small muted">2 open critical Dependabot alert(s)</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Enable dependency scanning, triage critical findings by SLA and track remediation in issue tracker.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-pr-aa-01"><code>CSF-PR.AA-01</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">PR.AA-01</span></td>
+        <td><strong>Identities and credentials are managed</strong><div class="small muted">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Provision access through scoped roles, remove direct admin policies from users and review entitlements quarterly.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-pr-ds-01"><code>CSF-PR.DS-01</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">PR.DS-01</span></td>
+        <td><strong>Data-at-rest is protected</strong><div class="small muted">1 bucket(s) without default encryption</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable default encryption on every bucket and database, restrict access and document key management.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-pr-ds-02"><code>CSF-PR.DS-02</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">PR.DS-02</span></td>
+        <td><strong>Data-in-transit is protected</strong><div class="small muted">1 bucket(s) lack a TLS-only bucket policy</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Deny insecure transport in bucket policies and enforce TLS on public and internal endpoints.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-pr-ps-01"><code>CSF-PR.PS-01</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">PR.PS-01</span></td>
+        <td><strong>Configuration management practices are established</strong><div class="small muted">1 active repositor(ies) lack branch protection</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Protect default branches with required reviews and force-push blocks, and maintain infrastructure-as-code baselines.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-dpdp-06"><code>DPDP-06</code></a></td>
+        <td class="nowrap">DPDP:2023<br><span class="small muted">Sec. 8(5)</span></td>
+        <td><strong>Reasonable security safeguards - encryption at rest</strong><div class="small muted">1 bucket(s) without default encryption</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable default encryption on all S3 buckets and managed databases holding personal data, using KMS keys where required.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-14"><code>ISO-A.5.14</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.14</span></td>
+        <td><strong>Data transfer is restricted to protected channels</strong><div class="small muted">1 bucket(s) lack a TLS-only bucket policy</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Attach a bucket policy denying requests where aws:SecureTransport is false, enforce TLS on internal services and record approved transfer methods.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-18"><code>ISO-A.5.18</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.18</span></td>
+        <td><strong>Access rights are granted and reviewed on least privilege</strong><div class="small muted">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Remove AdministratorAccess from IAM users, grant permissions through scoped roles or groups, and record a quarterly access review sign-off.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-23"><code>ISO-A.5.23</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.23</span></td>
+        <td><strong>Cloud service security is established and maintained</strong><div class="small muted">1 bucket(s) missing public access block settings</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable S3 Block Public Access at account level and on every bucket, document the cloud baseline and compare account configuration against it.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-8"><code>ISO-A.5.8</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.8</span></td>
+        <td><strong>Security is embedded in project and change gates</strong><div class="small muted">1 repositor(ies) do not require review with stale dismissal</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Require an approving review and stale-approval dismissal on the default branch, and add a security checklist item to project intake and release records.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-12"><code>ISO-A.8.12</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.12</span></td>
+        <td><strong>Data leakage prevention is applied to egress</strong><div class="small muted">1 open secret scanning alert(s)</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Enable secret scanning and push protection, triage open alerts immediately, rotate any exposed credential and add pre-commit secret checks.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-15"><code>ISO-A.8.15</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.15</span></td>
+        <td><strong>Logging captures security-relevant activity</strong><div class="small muted">log file validation is disabled on the logging trail</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div>        </td>
+        <td>Enable CloudTrail log file validation, deliver logs to a restricted bucket and retain them for at least 180 days as required in India.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-20"><code>ISO-A.8.20</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.20</span></td>
+        <td><strong>Networks are secured and segregated</strong><div class="small muted">1 bucket(s) lack a TLS-only bucket policy</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Deny insecure transport on storage bucket policies, use private subnets and security groups for services and review network exposure quarterly.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-28"><code>ISO-A.8.28</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.28</span></td>
+        <td><strong>Secure coding prevents credential and data exposure</strong><div class="small muted">1 repositor(ies) lack secret scanning</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Enable secret scanning on all repositories, add SAST and dependency review checks to pull requests and train developers on secure coding.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-3"><code>ISO-A.8.3</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.3</span></td>
+        <td><strong>Access to information and systems is restricted</strong><div class="small muted">1 bucket(s) grant public ACL access</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Remove public and authenticated-user grants from S3 ACLs, enable Block Public Access and review bucket policies for wildcard principals.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-32"><code>ISO-A.8.32</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.32</span></td>
+        <td><strong>Changes are managed through an approved process</strong><div class="small muted">1 repositor(ies) do not require review with stale dismissal</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Require pull-request review with stale-approval dismissal on protected branches and maintain a change log for infrastructure changes.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-5"><code>ISO-A.8.5</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.5</span></td>
+        <td><strong>Secure authentication is enforced on source control</strong><div class="small muted">organisation does not require two-factor authentication</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_org.json">evidence/raw/2026-12-27/github_org.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">sha256:6ad73b399bfc856b…</div>        </td>
+        <td>Enable &#39;Require two-factor authentication&#39; in GitHub organisation settings and enable branch protection on the default branch.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-8"><code>ISO-A.8.8</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.8</span></td>
+        <td><strong>Technical vulnerabilities are managed</strong><div class="small muted">2 open critical Dependabot alert(s)</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Enable Dependabot alerts and automated security updates, define remediation SLAs by severity and track open critical alerts to closure.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc6-3"><code>SOC2-CC6.3</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC6.3</span></td>
+        <td><strong>Role-based access limits permissions to duties</strong><div class="small muted">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+        <td>Remove direct AdministratorAccess from IAM users, provision through scoped roles and document quarterly access reviews.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc6-6"><code>SOC2-CC6.6</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC6.6</span></td>
+        <td><strong>Logical access boundaries protect against external threats</strong><div class="small muted">1 bucket(s) missing public access block settings</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable S3 Block Public Access at account and bucket level and review public-facing endpoints quarterly.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc6-7"><code>SOC2-CC6.7</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC6.7</span></td>
+        <td><strong>Data transmission and movement is restricted</strong><div class="small muted">1 bucket(s) lack a TLS-only bucket policy</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Deny insecure transport in bucket policies and enforce TLS on external endpoints.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc7-1"><code>SOC2-CC7.1</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC7.1</span></td>
+        <td><strong>Configuration and vulnerability detection is operating</strong><div class="small muted">1 repositor(ies) lack Dependabot alerts</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Enable Dependabot alerts across repositories, run periodic dependency and infrastructure scans and track findings to closure.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc8-1"><code>SOC2-CC8.1</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC8.1</span></td>
+        <td><strong>Changes are authorised, tested and approved</strong><div class="small muted">1 repositor(ies) do not require review with stale dismissal</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Require pull-request approval with stale review dismissal, run CI tests before merge and log production changes.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc8-2"><code>SOC2-CC8.2</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC8.2</span></td>
+        <td><strong>Emergency and unauthorised changes are prevented</strong><div class="small muted">1 repositor(ies) allow force pushes</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+        <td>Block force pushes on protected branches and require status checks before merge.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-dpdp-13"><code>DPDP-13</code></a></td>
+        <td class="nowrap">DPDP:2023<br><span class="small muted">Sec. 8(7)</span></td>
+        <td><strong>Record-keeping and tamper-evident logs support erasure</strong><div class="small muted">log file validation is disabled on the logging trail</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div>        </td>
+        <td>Enable CloudTrail log integrity validation, retain processing records per schedule and run deletion jobs for withdrawn consents.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-5-33"><code>ISO-A.5.33</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.5.33</span></td>
+        <td><strong>Records are protected and retained securely</strong><div class="small muted">log file validation is disabled on the logging trail</div></td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div>        </td>
+        <td>Enable CloudTrail log integrity validation, store logs in protected storage and document retention and disposal schedules.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-iso-a-8-13"><code>ISO-A.8.13</code></a></td>
+        <td class="nowrap">ISO27001:2022<br><span class="small muted">A.8.13</span></td>
+        <td><strong>Information backup supports recovery</strong><div class="small muted">1 of 3 bucket(s) lack versioning</div></td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable versioning on S3 buckets holding critical data, document backup schedules and run periodic restore tests with recorded results.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-cc7-3"><code>SOC2-CC7.3</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">CC7.3</span></td>
+        <td><strong>Security events are evaluated</strong><div class="small muted">trail lacks log validation, CloudWatch delivery, or exposes bucket publicly</div></td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div>        </td>
+        <td>Deliver CloudTrail logs to protected storage with validation enabled so event investigation evidence is tamper-evident.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-csf-rc-rp-01"><code>CSF-RC.RP-01</code></a></td>
+        <td class="nowrap">NIST:CSF2.0<br><span class="small muted">RC.RP-01</span></td>
+        <td><strong>Recovery plan is executed after an incident</strong><div class="small muted">1 of 3 bucket(s) lack versioning</div></td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable versioning on critical S3 buckets, keep recovery runbooks and record restore drill outcomes.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+      <tr>
+        <td class="nowrap"><a href="#control-soc2-a1-2"><code>SOC2-A1.2</code></a></td>
+        <td class="nowrap">SOC2:TSC<br><span class="small muted">A1.2</span></td>
+        <td><strong>Availability recovery mechanisms exist</strong><div class="small muted">1 of 3 bucket(s) lack versioning</div></td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="small muted">2026-12-27T19:32:23+05:30</div><div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div>        </td>
+        <td>Enable versioning on S3 buckets holding critical data and record restore tests for availability-critical systems.</td>
+        <td class="nowrap small">2026-12-27<br><span class="muted">changed 2026-12-27</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section><section id="evidence-detail">
+  <h2>4. Full control matrix &amp; evidence detail</h2>
+  <h3 id="fw-iso27001-2022">ISO27001:2022 — 13 pass / 29 applicable (42%)</h3>
+  <p class="small muted">1 partial · 15 fail · 26 na · 0 error · 55 total</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Reason</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="control-iso-a-5-1" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.1</td>
+        <td>Information security policy set is approved and reviewed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>SOC2-CC1.1, SOC2-CC5.1, DPDP-01, CSF-GV.PO-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-10" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.10</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.10</td>
+        <td>Acceptable use and confidentiality rules are acknowledged</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-5-11" class="">
+        <td class="nowrap"><code>ISO-A.5.11</code></td>
+        <td class="nowrap">A.5.11</td>
+        <td>Access and assets are reclaimed on role change or exit</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>IT Admin</td>
+        <td class="small">all active accounts logged in within 90 days</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/gws_admin.json">evidence/raw/2026-12-27/gws_admin.json</a>
+<div class="hash" title="d6e69b7303999842e56b840ad898c7fd8f50010e7240c43ed609cfe3f3f7ced8">sha256:d6e69b7303999842…</div>        </td>
+      </tr>
+      <tr id="control-iso-a-5-12" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.12</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.12</td>
+        <td>Information is classified by sensitivity</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.13, DPDP-14, CSF-ID.AM-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-13" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.13</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.13</td>
+        <td>Information is labelled according to the scheme</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.12, DPDP-14, CSF-ID.AM-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-14" class="">
+        <td class="nowrap"><code>ISO-A.5.14</code></td>
+        <td class="nowrap">A.5.14</td>
+        <td>Data transfer is restricted to protected channels</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) lack a TLS-only bucket policy</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.7, DPDP-05, CSF-PR.DS-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-15" class="">
+        <td class="nowrap"><code>ISO-A.5.15</code></td>
+        <td class="nowrap">A.5.15</td>
+        <td>Access control policy sets least privilege by default</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">default repository permission is read</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_org.json">evidence/raw/2026-12-27/github_org.json</a>
+<div class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">sha256:6ad73b399bfc856b…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.3, DPDP-05, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-16" class="">
+        <td class="nowrap"><code>ISO-A.5.16</code></td>
+        <td class="nowrap">A.5.16</td>
+        <td>Identity lifecycle covers joiners, movers and leavers</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>IT Admin</td>
+        <td class="small">3 Workspace user(s) inventoried cleanly</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/gws_admin.json">evidence/raw/2026-12-27/gws_admin.json</a>
+<div class="hash" title="d6e69b7303999842e56b840ad898c7fd8f50010e7240c43ed609cfe3f3f7ced8">sha256:d6e69b7303999842…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.2, DPDP-03, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-17" class="">
+        <td class="nowrap"><code>ISO-A.5.17</code></td>
+        <td class="nowrap">A.5.17</td>
+        <td>Authentication information is controlled and MFA is enforced</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 console user(s) without MFA</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.1, DPDP-05, CSF-PR.AA-03</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-18" class="">
+        <td class="nowrap"><code>ISO-A.5.18</code></td>
+        <td class="nowrap">A.5.18</td>
+        <td>Access rights are granted and reviewed on least privilege</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.3, DPDP-05, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-19" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.19</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.19</td>
+        <td>Supplier security posture is assessed before onboarding</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-5-2" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.2</td>
+        <td>Security roles and responsibilities are assigned</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>SOC2-CC1.2, DPDP-12, CSF-GV.RR-02, DPDP-15</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-20" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.20</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.20</td>
+        <td>Supplier agreements include security and privacy terms</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>SOC2-CC9.2, DPDP-08, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-21" class="">
+        <td class="nowrap"><code>ISO-A.5.21</code></td>
+        <td class="nowrap">A.5.21</td>
+        <td>ICT supply chain risks are managed</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">0 outside collaborator(s) within limit</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_org.json">evidence/raw/2026-12-27/github_org.json</a>
+<div class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">sha256:6ad73b399bfc856b…</div>        </td>
+      </tr>
+      <tr id="control-iso-a-5-22" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.22</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.22</td>
+        <td>Supplier changes and performance are monitored</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-5-23" class="">
+        <td class="nowrap"><code>ISO-A.5.23</code></td>
+        <td class="nowrap">A.5.23</td>
+        <td>Cloud service security is established and maintained</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) missing public access block settings</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (2)</summary>SOC2-CC6.6, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-24" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.24</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.24</td>
+        <td>Incident management responsibilities and process are planned</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Security Team</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (6)</summary>ISO-A.5.25, SOC2-CC7.3, SOC2-CC7.4, DPDP-09, CSF-RS.MA-01, CSF-RS.CO-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-25" class="">
+        <td class="nowrap"><code>ISO-A.5.25</code></td>
+        <td class="nowrap">A.5.25</td>
+        <td>Security events are assessed and classified</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Security Team</td>
+        <td class="small">no open high-severity GuardDuty findings</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_guardduty.json">evidence/raw/2026-12-27/aws_guardduty.json</a>
+<div class="hash" title="19d925a51c9758d7d522ec48c04f1c6abc33eedd4ac745fe0c123d7aa6a3609f">sha256:19d925a51c9758d7…</div><details class="small"><summary>crosswalk (6)</summary>ISO-A.5.24, SOC2-CC7.3, SOC2-CC7.4, DPDP-09, CSF-RS.MA-01, CSF-RS.CO-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-3" class="">
+        <td class="nowrap"><code>ISO-A.5.3</code></td>
+        <td class="nowrap">A.5.3</td>
+        <td>Duties are segregated to limit concentrated privilege</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">no user combines direct admin rights with long-lived access keys</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (2)</summary>SOC2-CC6.3, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-31" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.31</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.31</td>
+        <td>Legal, statutory and regulatory requirements are identified</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (9)</summary>SOC2-CC1.1, SOC2-CC2.1, DPDP-01, DPDP-14, CSF-GV.OC-03, DPDP-02, DPDP-04, DPDP-10, SOC2-CC2.2</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-33" class="">
+        <td class="nowrap"><code>ISO-A.5.33</code></td>
+        <td class="nowrap">A.5.33</td>
+        <td>Records are protected and retained securely</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">log file validation is disabled on the logging trail</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (4)</summary>SOC2-CC7.3, SOC2-CC7.4, DPDP-13, CSF-PR.DS-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-5" class="row-na">
+        <td class="nowrap"><code>ISO-A.5.5</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.5.5</td>
+        <td>Regulator and authority contacts are maintained</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>SOC2-CC7.4, DPDP-09, CSF-RS.CO-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-7" class="">
+        <td class="nowrap"><code>ISO-A.5.7</code></td>
+        <td class="nowrap">A.5.7</td>
+        <td>Threat intelligence informs control priorities</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Security Team</td>
+        <td class="small">no open high-severity GuardDuty findings</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_guardduty.json">evidence/raw/2026-12-27/aws_guardduty.json</a>
+<div class="hash" title="19d925a51c9758d7d522ec48c04f1c6abc33eedd4ac745fe0c123d7aa6a3609f">sha256:19d925a51c9758d7…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC7.2, CSF-ID.RA-02, CSF-DE.AE-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-8" class="">
+        <td class="nowrap"><code>ISO-A.5.8</code></td>
+        <td class="nowrap">A.5.8</td>
+        <td>Security is embedded in project and change gates</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) do not require review with stale dismissal</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC8.1, DPDP-14, CSF-PR.PS-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-5-9" class="">
+        <td class="nowrap"><code>ISO-A.5.9</code></td>
+        <td class="nowrap">A.5.9</td>
+        <td>Information and asset inventory is maintained</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">3 bucket(s) discovered and inventoried</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.1, DPDP-14, CSF-ID.AM-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-6-1" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.1</td>
+        <td>Personnel screening is performed before access</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-6-2" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.2</td>
+        <td>Employment terms include security responsibilities</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-6-3" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.3</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.3</td>
+        <td>Security awareness and privacy training is completed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (2)</summary>SOC2-CC2.2, CSF-GV.RR-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-6-4" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.4</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.4</td>
+        <td>Disciplinary process for security violations exists</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-low">low</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-6-5" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.5</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.5</td>
+        <td>Security duties persist after role termination</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-low">low</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-6-7" class="row-na">
+        <td class="nowrap"><code>ISO-A.6.7</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.6.7</td>
+        <td>Remote working is controlled</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-7-1" class="row-na">
+        <td class="nowrap"><code>ISO-A.7.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.7.1</td>
+        <td>Physical security perimeters protect facilities</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-7-2" class="row-na">
+        <td class="nowrap"><code>ISO-A.7.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.7.2</td>
+        <td>Entry controls restrict physical access</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-7-3" class="row-na">
+        <td class="nowrap"><code>ISO-A.7.3</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.7.3</td>
+        <td>Offices and facilities are secured</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-7-4" class="row-na">
+        <td class="nowrap"><code>ISO-A.7.4</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.7.4</td>
+        <td>Physical security is monitored</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-7-6" class="row-na">
+        <td class="nowrap"><code>ISO-A.7.6</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.7.6</td>
+        <td>Secure areas are used safely</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-low">low</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-8-1" class="row-na">
+        <td class="nowrap"><code>ISO-A.8.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.8.1</td>
+        <td>User endpoint devices are secured</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-8-10" class="row-na">
+        <td class="nowrap"><code>ISO-A.8.10</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.8.10</td>
+        <td>Information is deleted when no longer required</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-8-12" class="">
+        <td class="nowrap"><code>ISO-A.8.12</code></td>
+        <td class="nowrap">A.8.12</td>
+        <td>Data leakage prevention is applied to egress</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 open secret scanning alert(s)</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (5)</summary>SOC2-CC6.1, DPDP-05, CSF-PR.DS-01, DPDP-11, SOC2-CC6.7</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-13" class="">
+        <td class="nowrap"><code>ISO-A.8.13</code></td>
+        <td class="nowrap">A.8.13</td>
+        <td>Information backup supports recovery</td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 of 3 bucket(s) lack versioning</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (4)</summary>SOC2-CC7.3, SOC2-A1.2, DPDP-05, CSF-RC.RP-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-14" class="row-na">
+        <td class="nowrap"><code>ISO-A.8.14</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.8.14</td>
+        <td>Redundancy maintains availability</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-8-15" class="">
+        <td class="nowrap"><code>ISO-A.8.15</code></td>
+        <td class="nowrap">A.8.15</td>
+        <td>Logging captures security-relevant activity</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">log file validation is disabled on the logging trail</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (4)</summary>SOC2-CC7.2, SOC2-CC7.3, DPDP-07, CSF-DE.CM-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-16" class="">
+        <td class="nowrap"><code>ISO-A.8.16</code></td>
+        <td class="nowrap">A.8.16</td>
+        <td>Monitoring activities detect anomalies</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">all 1 trail(s) are logging</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC7.2, DPDP-07, CSF-DE.CM-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-18" class="">
+        <td class="nowrap"><code>ISO-A.8.18</code></td>
+        <td class="nowrap">A.8.18</td>
+        <td>Privileged utility programs are controlled</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">all 1 role(s) have restricted trust</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div>        </td>
+      </tr>
+      <tr id="control-iso-a-8-2" class="">
+        <td class="nowrap"><code>ISO-A.8.2</code></td>
+        <td class="nowrap">A.8.2</td>
+        <td>Privileged access rights are controlled</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">all 1 IAM admin user(s) have MFA</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.1, DPDP-05, CSF-PR.AA-03</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-20" class="">
+        <td class="nowrap"><code>ISO-A.8.20</code></td>
+        <td class="nowrap">A.8.20</td>
+        <td>Networks are secured and segregated</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) lack a TLS-only bucket policy</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.7, DPDP-05, CSF-PR.DS-02</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-24" class="">
+        <td class="nowrap"><code>ISO-A.8.24</code></td>
+        <td class="nowrap">A.8.24</td>
+        <td>Cryptography protects data at rest and in transit</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) without default encryption</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.1, DPDP-06, CSF-PR.DS-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-25" class="">
+        <td class="nowrap"><code>ISO-A.8.25</code></td>
+        <td class="nowrap">A.8.25</td>
+        <td>Secure development lifecycle is followed</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">GitHub Actions restricted to selected</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_org.json">evidence/raw/2026-12-27/github_org.json</a>
+<div class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">sha256:6ad73b399bfc856b…</div>        </td>
+      </tr>
+      <tr id="control-iso-a-8-28" class="">
+        <td class="nowrap"><code>ISO-A.8.28</code></td>
+        <td class="nowrap">A.8.28</td>
+        <td>Secure coding prevents credential and data exposure</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) lack secret scanning</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC8.1, DPDP-05, CSF-PR.PS-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-3" class="">
+        <td class="nowrap"><code>ISO-A.8.3</code></td>
+        <td class="nowrap">A.8.3</td>
+        <td>Access to information and systems is restricted</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) grant public ACL access</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC6.6, DPDP-05, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-32" class="">
+        <td class="nowrap"><code>ISO-A.8.32</code></td>
+        <td class="nowrap">A.8.32</td>
+        <td>Changes are managed through an approved process</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) do not require review with stale dismissal</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+      </tr>
+      <tr id="control-iso-a-8-5" class="">
+        <td class="nowrap"><code>ISO-A.8.5</code></td>
+        <td class="nowrap">A.8.5</td>
+        <td>Secure authentication is enforced on source control</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">organisation does not require two-factor authentication</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_org.json">evidence/raw/2026-12-27/github_org.json</a>
+<div class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">sha256:6ad73b399bfc856b…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC8.1, SOC2-CC6.1, CSF-PR.PS-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-7" class="row-na">
+        <td class="nowrap"><code>ISO-A.8.7</code><div class="small muted">manual</div></td>
+        <td class="nowrap">A.8.7</td>
+        <td>Protection against malware is deployed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-iso-a-8-8" class="">
+        <td class="nowrap"><code>ISO-A.8.8</code></td>
+        <td class="nowrap">A.8.8</td>
+        <td>Technical vulnerabilities are managed</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">2 open critical Dependabot alert(s)</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (3)</summary>SOC2-CC7.1, DPDP-05, CSF-ID.RA-01</details>        </td>
+      </tr>
+      <tr id="control-iso-a-8-9" class="">
+        <td class="nowrap"><code>ISO-A.8.9</code></td>
+        <td class="nowrap">A.8.9</td>
+        <td>Configuration management uses hardened baselines</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">password policy meets length, reuse, age and complexity requirements</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (2)</summary>SOC2-CC4.1, CSF-PR.PS-01</details>        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fw-soc2-tsc">SOC2:TSC — 4 pass / 13 applicable (29%)</h3>
+  <p class="small muted">2 partial · 7 fail · 12 na · 0 error · 25 total</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Reason</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="control-soc2-a1-2" class="">
+        <td class="nowrap"><code>SOC2-A1.2</code></td>
+        <td class="nowrap">A1.2</td>
+        <td>Availability recovery mechanisms exist</td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 of 3 bucket(s) lack versioning</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (4)</summary>ISO-A.8.13, SOC2-CC7.3, DPDP-05, CSF-RC.RP-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc1-1" class="row-na">
+        <td class="nowrap"><code>SOC2-CC1.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC1.1</td>
+        <td>Entity demonstrates commitment to integrity and ethical values</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (8)</summary>ISO-A.5.1, SOC2-CC5.1, DPDP-01, CSF-GV.PO-01, ISO-A.5.31, SOC2-CC2.1, DPDP-14, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc1-2" class="row-na">
+        <td class="nowrap"><code>SOC2-CC1.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC1.2</td>
+        <td>Board or owners oversee internal control</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>ISO-A.5.2, DPDP-12, CSF-GV.RR-02, DPDP-15</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc2-1" class="row-na">
+        <td class="nowrap"><code>SOC2-CC2.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC2.1</td>
+        <td>Relevant and reliable information supports reporting</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Security Team</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (7)</summary>ISO-A.5.31, SOC2-CC1.1, DPDP-01, DPDP-14, CSF-GV.OC-03, DPDP-02, DPDP-10</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc2-2" class="row-na">
+        <td class="nowrap"><code>SOC2-CC2.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC2.2</td>
+        <td>Internal communication conveys control responsibilities</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>HR</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (5)</summary>ISO-A.6.3, CSF-GV.RR-02, CSF-GV.OC-03, DPDP-04, ISO-A.5.31</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc3-1" class="row-na">
+        <td class="nowrap"><code>SOC2-CC3.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC3.1</td>
+        <td>Management identifies risks to objectives</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-soc2-cc3-2" class="row-na">
+        <td class="nowrap"><code>SOC2-CC3.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC3.2</td>
+        <td>Risk assessment considers fraud and changing threats</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-soc2-cc4-1" class="">
+        <td class="nowrap"><code>SOC2-CC4.1</code></td>
+        <td class="nowrap">CC4.1</td>
+        <td>Control monitoring and evaluation is performed</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Security Team</td>
+        <td class="small">all 2 AWS Config rule(s) compliant</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_config.json">evidence/raw/2026-12-27/aws_config.json</a>
+<div class="hash" title="987d2c210acfc5a96b9526c30367adbafefa89f2b2b3fc82a7cdb6cfef3b4c41">sha256:987d2c210acfc5a9…</div><details class="small"><summary>crosswalk (2)</summary>ISO-A.8.9, CSF-PR.PS-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc5-1" class="row-na">
+        <td class="nowrap"><code>SOC2-CC5.1</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC5.1</td>
+        <td>Control activities are selected to mitigate risks</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>ISO-A.5.1, SOC2-CC1.1, DPDP-01, CSF-GV.PO-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-1" class="">
+        <td class="nowrap"><code>SOC2-CC6.1</code></td>
+        <td class="nowrap">CC6.1</td>
+        <td>Logical access security software and infrastructure is deployed</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 console user(s) without MFA</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (14)</summary>ISO-A.5.9, DPDP-14, CSF-ID.AM-01, ISO-A.5.17, DPDP-05, CSF-PR.AA-03, ISO-A.8.2, ISO-A.8.5, SOC2-CC8.1, CSF-PR.PS-01, ISO-A.8.12, CSF-PR.DS-01, ISO-A.8.24, DPDP-06</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-2" class="">
+        <td class="nowrap"><code>SOC2-CC6.2</code></td>
+        <td class="nowrap">CC6.2</td>
+        <td>User registration and authorisation are controlled</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>IT Admin</td>
+        <td class="small">3 Workspace user(s) inventoried cleanly</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/gws_admin.json">evidence/raw/2026-12-27/gws_admin.json</a>
+<div class="hash" title="d6e69b7303999842e56b840ad898c7fd8f50010e7240c43ed609cfe3f3f7ced8">sha256:d6e69b7303999842…</div><details class="small"><summary>crosswalk (3)</summary>ISO-A.5.16, DPDP-03, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-3" class="">
+        <td class="nowrap"><code>SOC2-CC6.3</code></td>
+        <td class="nowrap">CC6.3</td>
+        <td>Role-based access limits permissions to duties</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (5)</summary>ISO-A.5.3, CSF-PR.AA-01, ISO-A.5.15, DPDP-05, ISO-A.5.18</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-4" class="row-na">
+        <td class="nowrap"><code>SOC2-CC6.4</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC6.4</td>
+        <td>Physical access to facilities is restricted</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Operations</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-soc2-cc6-5" class="row-na">
+        <td class="nowrap"><code>SOC2-CC6.5</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC6.5</td>
+        <td>Disposal of assets and data is controlled</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-soc2-cc6-6" class="">
+        <td class="nowrap"><code>SOC2-CC6.6</code></td>
+        <td class="nowrap">CC6.6</td>
+        <td>Logical access boundaries protect against external threats</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) missing public access block settings</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (5)</summary>ISO-A.5.23, CSF-GV.OC-03, ISO-A.8.3, DPDP-05, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-7" class="">
+        <td class="nowrap"><code>SOC2-CC6.7</code></td>
+        <td class="nowrap">CC6.7</td>
+        <td>Data transmission and movement is restricted</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) lack a TLS-only bucket policy</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (7)</summary>ISO-A.5.14, DPDP-05, CSF-PR.DS-02, ISO-A.8.20, CSF-PR.DS-01, DPDP-11, ISO-A.8.12</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc6-8" class="row-na">
+        <td class="nowrap"><code>SOC2-CC6.8</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC6.8</td>
+        <td>Malicious software is prevented and detected</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>IT Admin</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-soc2-cc7-1" class="">
+        <td class="nowrap"><code>SOC2-CC7.1</code></td>
+        <td class="nowrap">CC7.1</td>
+        <td>Configuration and vulnerability detection is operating</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) lack Dependabot alerts</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (3)</summary>ISO-A.8.8, DPDP-05, CSF-ID.RA-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc7-2" class="">
+        <td class="nowrap"><code>SOC2-CC7.2</code></td>
+        <td class="nowrap">CC7.2</td>
+        <td>Monitoring detects security anomalies</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 GuardDuty detector(s) enabled</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_guardduty.json">evidence/raw/2026-12-27/aws_guardduty.json</a>
+<div class="hash" title="19d925a51c9758d7d522ec48c04f1c6abc33eedd4ac745fe0c123d7aa6a3609f">sha256:19d925a51c9758d7…</div><details class="small"><summary>crosswalk (8)</summary>ISO-A.5.7, CSF-ID.RA-02, CSF-DE.AE-02, ISO-A.8.15, SOC2-CC7.3, DPDP-07, CSF-DE.CM-01, ISO-A.8.16</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc7-3" class="">
+        <td class="nowrap"><code>SOC2-CC7.3</code></td>
+        <td class="nowrap">CC7.3</td>
+        <td>Security events are evaluated</td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">trail lacks log validation, CloudWatch delivery, or exposes bucket publicly</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (17)</summary>ISO-A.5.24, ISO-A.5.25, SOC2-CC7.4, DPDP-09, CSF-RS.MA-01, CSF-RS.CO-02, ISO-A.5.33, DPDP-13, CSF-PR.DS-01, ISO-A.8.13, SOC2-A1.2, DPDP-05, CSF-RC.RP-01, ISO-A.8.15, SOC2-CC7.2, DPDP-07, CSF-DE.CM-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc7-4" class="row-na">
+        <td class="nowrap"><code>SOC2-CC7.4</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC7.4</td>
+        <td>Incident response program is executed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Security Team</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (10)</summary>ISO-A.5.5, DPDP-09, CSF-RS.CO-02, ISO-A.5.24, ISO-A.5.25, SOC2-CC7.3, CSF-RS.MA-01, ISO-A.5.33, DPDP-13, CSF-PR.DS-01</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc8-1" class="">
+        <td class="nowrap"><code>SOC2-CC8.1</code></td>
+        <td class="nowrap">CC8.1</td>
+        <td>Changes are authorised, tested and approved</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) do not require review with stale dismissal</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (7)</summary>ISO-A.5.8, DPDP-14, CSF-PR.PS-01, ISO-A.8.5, SOC2-CC6.1, ISO-A.8.28, DPDP-05</details>        </td>
+      </tr>
+      <tr id="control-soc2-cc8-2" class="">
+        <td class="nowrap"><code>SOC2-CC8.2</code></td>
+        <td class="nowrap">CC8.2</td>
+        <td>Emergency and unauthorised changes are prevented</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 repositor(ies) allow force pushes</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div>        </td>
+      </tr>
+      <tr id="control-soc2-cc8-3" class="">
+        <td class="nowrap"><code>SOC2-CC8.3</code></td>
+        <td class="nowrap">CC8.3</td>
+        <td>Infrastructure changes are tracked</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">AWS Config recorder is active and all-supported</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_config.json">evidence/raw/2026-12-27/aws_config.json</a>
+<div class="hash" title="987d2c210acfc5a96b9526c30367adbafefa89f2b2b3fc82a7cdb6cfef3b4c41">sha256:987d2c210acfc5a9…</div>        </td>
+      </tr>
+      <tr id="control-soc2-cc9-2" class="row-na">
+        <td class="nowrap"><code>SOC2-CC9.2</code><div class="small muted">manual</div></td>
+        <td class="nowrap">CC9.2</td>
+        <td>Vendor agreements and monitoring are managed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.20, DPDP-08, CSF-GV.OC-03</details>        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fw-dpdp-2023">DPDP:2023 — 1 pass / 4 applicable (25%)</h3>
+  <p class="small muted">0 partial · 3 fail · 11 na · 0 error · 15 total</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Reason</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="control-dpdp-01" class="row-na">
+        <td class="nowrap"><code>DPDP-01</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 5</td>
+        <td>Privacy notice is clear and itemised</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (9)</summary>ISO-A.5.1, SOC2-CC1.1, SOC2-CC5.1, CSF-GV.PO-01, ISO-A.5.31, SOC2-CC2.1, DPDP-14, CSF-GV.OC-03, DPDP-02</details>        </td>
+      </tr>
+      <tr id="control-dpdp-02" class="row-na">
+        <td class="nowrap"><code>DPDP-02</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 6</td>
+        <td>Consent is free, specific, informed and withdrawable</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>ISO-A.5.31, SOC2-CC2.1, DPDP-01, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-dpdp-03" class="row-na">
+        <td class="nowrap"><code>DPDP-03</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 6(7), 11-12</td>
+        <td>Data principal rights are operable</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.16, SOC2-CC6.2, CSF-PR.AA-01</details>        </td>
+      </tr>
+      <tr id="control-dpdp-04" class="row-na">
+        <td class="nowrap"><code>DPDP-04</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 13</td>
+        <td>Grievance redressal is accessible</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>CSF-GV.OC-03, ISO-A.5.31, SOC2-CC2.2</details>        </td>
+      </tr>
+      <tr id="control-dpdp-05" class="">
+        <td class="nowrap"><code>DPDP-05</code></td>
+        <td class="nowrap">Sec. 8(5)</td>
+        <td>Reasonable security safeguards - MFA on privileged access</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 console user(s) without MFA</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (26)</summary>ISO-A.5.14, SOC2-CC6.7, CSF-PR.DS-02, ISO-A.5.15, SOC2-CC6.3, CSF-PR.AA-01, ISO-A.5.17, SOC2-CC6.1, CSF-PR.AA-03, ISO-A.5.18, ISO-A.8.2, ISO-A.8.3, SOC2-CC6.6, ISO-A.8.8, SOC2-CC7.1, CSF-ID.RA-01, ISO-A.8.12, CSF-PR.DS-01, ISO-A.8.13, SOC2-CC7.3, SOC2-A1.2, CSF-RC.RP-01, ISO-A.8.20, ISO-A.8.28, SOC2-CC8.1, CSF-PR.PS-01</details>        </td>
+      </tr>
+      <tr id="control-dpdp-06" class="">
+        <td class="nowrap"><code>DPDP-06</code></td>
+        <td class="nowrap">Sec. 8(5)</td>
+        <td>Reasonable security safeguards - encryption at rest</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) without default encryption</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (3)</summary>ISO-A.8.24, SOC2-CC6.1, CSF-PR.DS-01</details>        </td>
+      </tr>
+      <tr id="control-dpdp-07" class="">
+        <td class="nowrap"><code>DPDP-07</code></td>
+        <td class="nowrap">Sec. 8(5)</td>
+        <td>Reasonable security safeguards - audit logging</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">all 1 trail(s) are logging</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (5)</summary>ISO-A.8.15, SOC2-CC7.2, SOC2-CC7.3, CSF-DE.CM-01, ISO-A.8.16</details>        </td>
+      </tr>
+      <tr id="control-dpdp-08" class="row-na">
+        <td class="nowrap"><code>DPDP-08</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 8(2)-(3)</td>
+        <td>Processor contracts impose instructions and safeguards</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.20, SOC2-CC9.2, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-dpdp-09" class="row-na">
+        <td class="nowrap"><code>DPDP-09</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 33</td>
+        <td>Breach intimation to DPB and data principals</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (7)</summary>ISO-A.5.5, SOC2-CC7.4, CSF-RS.CO-02, ISO-A.5.24, ISO-A.5.25, SOC2-CC7.3, CSF-RS.MA-01</details>        </td>
+      </tr>
+      <tr id="control-dpdp-10" class="row-na">
+        <td class="nowrap"><code>DPDP-10</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 6 &amp; Rules</td>
+        <td>Consent manager readiness is evaluated</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>CSF-GV.OC-03, ISO-A.5.31, SOC2-CC2.1</details>        </td>
+      </tr>
+      <tr id="control-dpdp-11" class="row-na">
+        <td class="nowrap"><code>DPDP-11</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 9</td>
+        <td>Children&#39;s data is protected</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>CSF-PR.DS-01, ISO-A.8.12, SOC2-CC6.7</details>        </td>
+      </tr>
+      <tr id="control-dpdp-12" class="row-na">
+        <td class="nowrap"><code>DPDP-12</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 10, 13</td>
+        <td>DPO or privacy contact is appointed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.2, SOC2-CC1.2, CSF-GV.RR-02</details>        </td>
+      </tr>
+      <tr id="control-dpdp-13" class="">
+        <td class="nowrap"><code>DPDP-13</code></td>
+        <td class="nowrap">Sec. 8(7)</td>
+        <td>Record-keeping and tamper-evident logs support erasure</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">log file validation is disabled on the logging trail</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (4)</summary>ISO-A.5.33, SOC2-CC7.3, SOC2-CC7.4, CSF-PR.DS-01</details>        </td>
+      </tr>
+      <tr id="control-dpdp-14" class="row-na">
+        <td class="nowrap"><code>DPDP-14</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 6, 16</td>
+        <td>Purpose limitation and data minimisation, including transfers</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (13)</summary>ISO-A.5.8, SOC2-CC8.1, CSF-PR.PS-01, ISO-A.5.9, SOC2-CC6.1, CSF-ID.AM-01, ISO-A.5.12, ISO-A.5.13, ISO-A.5.31, SOC2-CC1.1, SOC2-CC2.1, DPDP-01, CSF-GV.OC-03</details>        </td>
+      </tr>
+      <tr id="control-dpdp-15" class="row-na">
+        <td class="nowrap"><code>DPDP-15</code><div class="small muted">manual</div></td>
+        <td class="nowrap">Sec. 10, 37</td>
+        <td>Significant fiduciary audit and DPIA readiness</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>CSF-GV.RR-02, ISO-A.5.2, SOC2-CC1.2</details>        </td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fw-nist-csf2-0">NIST:CSF2.0 — 3 pass / 10 applicable (30%)</h3>
+  <p class="small muted">1 partial · 6 fail · 7 na · 0 error · 17 total</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Reason</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="control-csf-de-ae-02" class="">
+        <td class="nowrap"><code>CSF-DE.AE-02</code></td>
+        <td class="nowrap">DE.AE-02</td>
+        <td>Potentially adverse events are analysed</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 GuardDuty detector(s) enabled</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_guardduty.json">evidence/raw/2026-12-27/aws_guardduty.json</a>
+<div class="hash" title="19d925a51c9758d7d522ec48c04f1c6abc33eedd4ac745fe0c123d7aa6a3609f">sha256:19d925a51c9758d7…</div><details class="small"><summary>crosswalk (3)</summary>ISO-A.5.7, SOC2-CC7.2, CSF-ID.RA-02</details>        </td>
+      </tr>
+      <tr id="control-csf-de-cm-01" class="">
+        <td class="nowrap"><code>CSF-DE.CM-01</code></td>
+        <td class="nowrap">DE.CM-01</td>
+        <td>Networks and cloud environments are monitored</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">all 1 trail(s) are logging</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json">evidence/raw/2026-12-27/aws_cloudtrail.json</a>
+<div class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">sha256:c274b01c4a2c3a69…</div><details class="small"><summary>crosswalk (5)</summary>ISO-A.8.15, SOC2-CC7.2, SOC2-CC7.3, DPDP-07, ISO-A.8.16</details>        </td>
+      </tr>
+      <tr id="control-csf-gv-oc-03" class="row-na">
+        <td class="nowrap"><code>CSF-GV.OC-03</code><div class="small muted">manual</div></td>
+        <td class="nowrap">GV.OC-03</td>
+        <td>Legal, regulatory and contractual requirements are understood</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (14)</summary>ISO-A.5.20, SOC2-CC9.2, DPDP-08, ISO-A.5.23, SOC2-CC6.6, ISO-A.5.31, SOC2-CC1.1, SOC2-CC2.1, DPDP-01, DPDP-14, DPDP-02, DPDP-04, DPDP-10, SOC2-CC2.2</details>        </td>
+      </tr>
+      <tr id="control-csf-gv-po-01" class="row-na">
+        <td class="nowrap"><code>CSF-GV.PO-01</code><div class="small muted">manual</div></td>
+        <td class="nowrap">GV.PO-01</td>
+        <td>Policy for managing cybersecurity risk is established</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (4)</summary>ISO-A.5.1, SOC2-CC1.1, SOC2-CC5.1, DPDP-01</details>        </td>
+      </tr>
+      <tr id="control-csf-gv-rm-01" class="row-na">
+        <td class="nowrap"><code>CSF-GV.RM-01</code><div class="small muted">manual</div></td>
+        <td class="nowrap">GV.RM-01</td>
+        <td>Risk management objectives are established</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+        </td>
+      </tr>
+      <tr id="control-csf-gv-rr-02" class="row-na">
+        <td class="nowrap"><code>CSF-GV.RR-02</code><div class="small muted">manual</div></td>
+        <td class="nowrap">GV.RR-02</td>
+        <td>Security roles and responsibilities are established</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Founders/Management</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (6)</summary>ISO-A.5.2, SOC2-CC1.2, DPDP-12, ISO-A.6.3, SOC2-CC2.2, DPDP-15</details>        </td>
+      </tr>
+      <tr id="control-csf-id-am-01" class="">
+        <td class="nowrap"><code>CSF-ID.AM-01</code></td>
+        <td class="nowrap">ID.AM-01</td>
+        <td>Inventories of hardware, software and data assets are maintained</td>
+        <td class="nowrap"><span class="badge badge-pass">✓ Pass</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">3 bucket(s) discovered and inventoried</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (5)</summary>ISO-A.5.9, SOC2-CC6.1, DPDP-14, ISO-A.5.12, ISO-A.5.13</details>        </td>
+      </tr>
+      <tr id="control-csf-id-ra-01" class="">
+        <td class="nowrap"><code>CSF-ID.RA-01</code></td>
+        <td class="nowrap">ID.RA-01</td>
+        <td>Vulnerabilities in assets are identified</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">2 open critical Dependabot alert(s)</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (3)</summary>ISO-A.8.8, SOC2-CC7.1, DPDP-05</details>        </td>
+      </tr>
+      <tr id="control-csf-id-ra-02" class="row-na">
+        <td class="nowrap"><code>CSF-ID.RA-02</code><div class="small muted">manual</div></td>
+        <td class="nowrap">ID.RA-02</td>
+        <td>Threat intelligence is received and analysed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Security Team</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (3)</summary>ISO-A.5.7, SOC2-CC7.2, CSF-DE.AE-02</details>        </td>
+      </tr>
+      <tr id="control-csf-pr-aa-01" class="">
+        <td class="nowrap"><code>CSF-PR.AA-01</code></td>
+        <td class="nowrap">PR.AA-01</td>
+        <td>Identities and credentials are managed</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 IAM user(s) hold AdministratorAccess directly; use roles/groups instead</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (10)</summary>ISO-A.5.3, SOC2-CC6.3, ISO-A.5.15, DPDP-05, ISO-A.5.16, SOC2-CC6.2, DPDP-03, ISO-A.5.18, ISO-A.8.3, SOC2-CC6.6</details>        </td>
+      </tr>
+      <tr id="control-csf-pr-aa-03" class="">
+        <td class="nowrap"><code>CSF-PR.AA-03</code></td>
+        <td class="nowrap">PR.AA-03</td>
+        <td>Users, services and hardware are authenticated</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-critical">critical</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 console user(s) without MFA</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_iam.json">evidence/raw/2026-12-27/aws_iam.json</a>
+<div class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">sha256:84e111eac49d0082…</div><details class="small"><summary>crosswalk (4)</summary>ISO-A.5.17, SOC2-CC6.1, DPDP-05, ISO-A.8.2</details>        </td>
+      </tr>
+      <tr id="control-csf-pr-ds-01" class="">
+        <td class="nowrap"><code>CSF-PR.DS-01</code></td>
+        <td class="nowrap">PR.DS-01</td>
+        <td>Data-at-rest is protected</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) without default encryption</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (11)</summary>ISO-A.5.33, SOC2-CC7.3, SOC2-CC7.4, DPDP-13, ISO-A.8.12, SOC2-CC6.1, DPDP-05, ISO-A.8.24, DPDP-06, DPDP-11, SOC2-CC6.7</details>        </td>
+      </tr>
+      <tr id="control-csf-pr-ds-02" class="">
+        <td class="nowrap"><code>CSF-PR.DS-02</code></td>
+        <td class="nowrap">PR.DS-02</td>
+        <td>Data-in-transit is protected</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 bucket(s) lack a TLS-only bucket policy</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (4)</summary>ISO-A.5.14, SOC2-CC6.7, DPDP-05, ISO-A.8.20</details>        </td>
+      </tr>
+      <tr id="control-csf-pr-ps-01" class="">
+        <td class="nowrap"><code>CSF-PR.PS-01</code></td>
+        <td class="nowrap">PR.PS-01</td>
+        <td>Configuration management practices are established</td>
+        <td class="nowrap"><span class="badge badge-fail">✗ Fail</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>AppSec</td>
+        <td class="small">1 active repositor(ies) lack branch protection</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/github_repo.json">evidence/raw/2026-12-27/github_repo.json</a>
+<div class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">sha256:071ed08a37444667…</div><details class="small"><summary>crosswalk (9)</summary>ISO-A.5.8, SOC2-CC8.1, DPDP-14, ISO-A.8.5, SOC2-CC6.1, ISO-A.8.9, SOC2-CC4.1, ISO-A.8.28, DPDP-05</details>        </td>
+      </tr>
+      <tr id="control-csf-rc-rp-01" class="">
+        <td class="nowrap"><code>CSF-RC.RP-01</code></td>
+        <td class="nowrap">RC.RP-01</td>
+        <td>Recovery plan is executed after an incident</td>
+        <td class="nowrap"><span class="badge badge-partial">◐ Partial</span></td>
+        <td class="nowrap"><span class="sev sev-medium">medium</span></td>
+        <td>Cloud Platform</td>
+        <td class="small">1 of 3 bucket(s) lack versioning</td>
+        <td>
+          <a class="evidence-link" href="../../../evidence/raw/2026-12-27/aws_s3.json">evidence/raw/2026-12-27/aws_s3.json</a>
+<div class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">sha256:16764a9c25468bb9…</div><details class="small"><summary>crosswalk (4)</summary>ISO-A.8.13, SOC2-CC7.3, SOC2-A1.2, DPDP-05</details>        </td>
+      </tr>
+      <tr id="control-csf-rs-co-02" class="row-na">
+        <td class="nowrap"><code>CSF-RS.CO-02</code><div class="small muted">manual</div></td>
+        <td class="nowrap">RS.CO-02</td>
+        <td>Incidents are reported to stakeholders and authorities</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Legal/DPO</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (7)</summary>ISO-A.5.5, SOC2-CC7.4, DPDP-09, ISO-A.5.24, ISO-A.5.25, SOC2-CC7.3, CSF-RS.MA-01</details>        </td>
+      </tr>
+      <tr id="control-csf-rs-ma-01" class="row-na">
+        <td class="nowrap"><code>CSF-RS.MA-01</code><div class="small muted">manual</div></td>
+        <td class="nowrap">RS.MA-01</td>
+        <td>Incident response plan is executed</td>
+        <td class="nowrap"><span class="badge badge-na">– N/A</span></td>
+        <td class="nowrap"><span class="sev sev-high">high</span></td>
+        <td>Security Team</td>
+        <td class="small">manual evidence required</td>
+        <td>
+          <a class="evidence-link" href="../../../manual_evidence/">manual_evidence/</a>
+<details class="small"><summary>crosswalk (6)</summary>ISO-A.5.24, ISO-A.5.25, SOC2-CC7.3, SOC2-CC7.4, DPDP-09, CSF-RS.CO-02</details>        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 id="evidence-provenance">Evidence appendix &amp; provenance</h3>
+  <p class="small muted">Envelope schema: <code>docs/evidence-schema.md</code>. Raw evidence is sanitised before storage; retention and handling rules are in <code>evidence/README.md</code>. Fixture runs are clearly labelled and are not live account evidence.</p>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Collected at</th><th>API / mode</th><th>Rows</th><th>Calls</th><th>SHA-256</th><th>Fixture?</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/aws_cloudtrail.json"><code>aws_cloudtrail</code></a><div class="small muted">evidence/raw/2026-12-27/aws_cloudtrail.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">1 trails</td>
+        <td class="small">cloudtrail:DescribeTrails, cloudtrail:GetTrailStatus, cloudtrail:GetEventSelectors</td>
+        <td><span class="hash" title="c274b01c4a2c3a696e4d567a4dd534cbed66724accf6fa2a0a79a1b61ce742aa">c274b01c4a2c3a69…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/aws_config.json"><code>aws_config</code></a><div class="small muted">evidence/raw/2026-12-27/aws_config.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">1 recorders</td>
+        <td class="small">config:DescribeConfigurationRecorders, config:DescribeConfigurationRecorderStatus, config:DescribeConfigRules, config:DescribeComplianceByConfigRule</td>
+        <td><span class="hash" title="987d2c210acfc5a96b9526c30367adbafefa89f2b2b3fc82a7cdb6cfef3b4c41">987d2c210acfc5a9…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/aws_guardduty.json"><code>aws_guardduty</code></a><div class="small muted">evidence/raw/2026-12-27/aws_guardduty.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">1 detectors</td>
+        <td class="small">guardduty:ListDetectors, guardduty:GetDetector, guardduty:ListFindings</td>
+        <td><span class="hash" title="19d925a51c9758d7d522ec48c04f1c6abc33eedd4ac745fe0c123d7aa6a3609f">19d925a51c9758d7…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/aws_iam.json"><code>aws_iam</code></a><div class="small muted">evidence/raw/2026-12-27/aws_iam.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">4 users, 1 roles</td>
+        <td class="small">sts:GetCallerIdentity, iam:ListUsers, iam:ListMFADevices, iam:ListAccessKeys, iam:ListAttachedUserPolicies, iam:ListRoles, iam:GetAccountSummary, iam:GetAccountPasswordPolicy</td>
+        <td><span class="hash" title="84e111eac49d00829cdee5bfd4656e64897fefabbc2eebd92c59a72d6f02db5e">84e111eac49d0082…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/aws_s3.json"><code>aws_s3</code></a><div class="small muted">evidence/raw/2026-12-27/aws_s3.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">3 buckets</td>
+        <td class="small">s3:ListAllMyBuckets, s3:GetBucketPublicAccessBlock, s3:GetEncryptionConfiguration, s3:GetBucketVersioning, s3:GetBucketPolicy, s3:GetBucketAcl</td>
+        <td><span class="hash" title="16764a9c25468bb9bfbdfc8d8f56e94132e909aea01458e39340fd7fc0109293">16764a9c25468bb9…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/github_org.json"><code>github_org</code></a><div class="small muted">evidence/raw/2026-12-27/github_org.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">3 repos</td>
+        <td class="small">GET /orgs/{org}, GET /orgs/{org}/repos, GET /orgs/{org}/members, GET /orgs/{org}/outside_collaborators, GET /orgs/{org}/actions/permissions</td>
+        <td><span class="hash" title="6ad73b399bfc856b05b346b3930db02d7ae929c8cc0d587e4584392dc097c958">6ad73b399bfc856b…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/github_repo.json"><code>github_repo</code></a><div class="small muted">evidence/raw/2026-12-27/github_repo.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">3 repos</td>
+        <td class="small">GET /repos/{owner}/{repo}, GET /repos/{owner}/{repo}/branches/{branch}/protection, GET /repos/{owner}/{repo}/secret-scanning/alerts?state=open, GET /repos/{owner}/{repo}/dependabot/alerts?state=open, GET /repos/{owner}/{repo}/rulesets</td>
+        <td><span class="hash" title="071ed08a37444667d9f7d5688855c9034e2052a9707bedb016144326a28db7c9">071ed08a37444667…</span></td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <td><a href="../../../evidence/raw/2026-12-27/gws_admin.json"><code>gws_admin</code></a><div class="small muted">evidence/raw/2026-12-27/gws_admin.json</div></td>
+        <td class="nowrap small">2026-12-27T19:32:23+05:30</td>
+        <td class="small">fixture</td>
+        <td class="small">3 users, 2 roles</td>
+        <td class="small">admin.directory.users.list, admin.directory.roles.list, admin.directory.roleAssignments.list</td>
+        <td><span class="hash" title="d6e69b7303999842e56b840ad898c7fd8f50010e7240c43ed609cfe3f3f7ced8">d6e69b7303999842…</span></td>
+        <td>yes</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">Retention: live raw evidence is an ephemeral CI artifact (90 days) and is not committed; this repository ships only clearly labelled fixture evidence for offline reproduction. Reproduce with <code>make demo</code> (or <code>make clean</code>), which runs <code>scripts/build_all.sh --date &lt;date&gt; --profile demo|clean</code>.</p>
+
+  <h3>Fixture provenance</h3>
+  <table>
+    <thead><tr><th>Source</th><th>Fixture file</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>aws_cloudtrail</code></td>
+        <td class="small">tests/fixtures/demo/aws_cloudtrail_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>aws_config</code></td>
+        <td class="small">tests/fixtures/demo/aws_config_clean.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>aws_guardduty</code></td>
+        <td class="small">tests/fixtures/demo/aws_guardduty_clean.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>aws_iam</code></td>
+        <td class="small">tests/fixtures/demo/aws_iam_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>aws_s3</code></td>
+        <td class="small">tests/fixtures/demo/aws_s3_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>github_org</code></td>
+        <td class="small">tests/fixtures/demo/github_org_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>github_repo</code></td>
+        <td class="small">tests/fixtures/demo/github_repo_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+      <tr>
+        <td><code>gws_admin</code></td>
+        <td class="small">tests/fixtures/demo/gws_demo.json</td>
+        <td class="small">SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <h3 id="trend">5. Trend over time</h3>
+  <p class="small muted">Trend will appear once two or more dated snapshots exist (currently 1).</p>
+
+  <h3 id="methodology">6. Methodology</h3>
+  <dl class="method small">
+    <dt>Status definitions</dt>
+    <dd><span class="badge badge-pass">✓ Pass</span> evidence meets the check; <span class="badge badge-partial">◐ Partial</span> some elements met or evidence is stale; <span class="badge badge-fail">✗ Fail</span> evidence violates the check; <span class="badge badge-na">– N/A</span> manual evidence requested or not applicable; <span class="badge badge-error">! Error</span> evidence missing or the check raised — never counted as a pass.</dd>
+    <dt>Scoring formula</dt>
+    <dd>Severity weights: critical=4, high=3, medium=2, low=1. Weighted score = sum(weight for pass) / sum(weight for pass + partial + fail) × 100, rounded to whole percent. <code>na</code> and <code>error</code> are excluded from the denominator. Raw pass rate = pass / applicable. Critical/high gap counts include partial and fail.</dd>
+    <dt>Severity definitions</dt>
+    <dd><strong>Critical</strong>: direct exposure of data or privileged access (e.g. admin without MFA, public unencrypted storage). <strong>High</strong>: material control weakness. <strong>Medium</strong>: process/governance weakness with limited direct exposure. <strong>Low</strong>: hygiene or documentation improvement.</dd>
+    <dt>Freshness and manual review</dt>
+    <dd>Evidence older than 26 hours (default <code>max_age_hours</code>) downgrades <code>pass</code> to <code>partial</code> and is marked stale. Manual controls stay <code>na</code> ("manual evidence required") until human-uploaded evidence is reviewed; automated checks never mark manual controls as pass.</dd>
+    <dt>Policy mapper disclaimer</dt>
+    <dd>The optional LLM policy mapper produces suggestions only; it is never evidence, never changes <code>results/</code>, and every suggestion requires human review (<code>reviewer_decision</code>) before being referenced.</dd>
+    <dt>Determinism</dt>
+    <dd>Rendering uses only <code>results/&lt;date&gt;.json</code>, snapshots, and (when present) raw evidence metadata; ordering is deterministic and no render-time clock is embedded, so rebuilding the same inputs gives identical HTML.</dd>
+  </dl>
+</section></main>
+
+<footer>
+  <p>GRC Readiness Report — 2026-12-27 · generated from <code>results/2026-12-27.json</code>; CSS is inlined; no external assets, scripts or trackers.
+  Readiness and gap assessment only — not an audit, certification or legal advice. See <code>docs/threat-model.md</code> and <code>evidence/README.md</code> for handling rules.</p>
+</footer>
+</body>
+</html>

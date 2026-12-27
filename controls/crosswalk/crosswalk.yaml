@@ -1,0 +1,367 @@
+mappings:
+- id: M01
+  iso:
+  - ISO-A.5.1
+  soc2:
+  - SOC2-CC1.1
+  - SOC2-CC5.1
+  dpdp:
+  - DPDP-01
+  csf:
+  - CSF-GV.PO-01
+  rationale: A written, approved security and privacy policy is the shared root obligation.
+- id: M02
+  iso:
+  - ISO-A.5.2
+  soc2:
+  - SOC2-CC1.2
+  dpdp:
+  - DPDP-12
+  csf:
+  - CSF-GV.RR-02
+  rationale: Named security and privacy role owners evidence governance and accountability.
+- id: M03
+  iso:
+  - ISO-A.5.3
+  soc2:
+  - SOC2-CC6.3
+  dpdp: []
+  csf:
+  - CSF-PR.AA-01
+  rationale: Separating admin duties from daily roles limits unauthorised access and fraud.
+- id: M04
+  iso:
+  - ISO-A.5.5
+  soc2:
+  - SOC2-CC7.4
+  dpdp:
+  - DPDP-09
+  csf:
+  - CSF-RS.CO-02
+  rationale: Regulator and CERT-In contact lists are the same artifact as incident notification readiness.
+- id: M05
+  iso:
+  - ISO-A.5.7
+  soc2:
+  - SOC2-CC7.2
+  dpdp: []
+  csf:
+  - CSF-ID.RA-02
+  - CSF-DE.AE-02
+  rationale: Threat intelligence and anomaly findings feed the same risk and detection decisions.
+- id: M06
+  iso:
+  - ISO-A.5.8
+  soc2:
+  - SOC2-CC8.1
+  dpdp:
+  - DPDP-14
+  csf:
+  - CSF-PR.PS-01
+  rationale: A security and privacy review gate in the SDLC covers both change management and data protection.
+- id: M07
+  iso:
+  - ISO-A.5.9
+  soc2:
+  - SOC2-CC6.1
+  dpdp:
+  - DPDP-14
+  csf:
+  - CSF-ID.AM-01
+  rationale: A data and asset inventory with ownership is the base for access and retention decisions.
+- id: M08
+  iso:
+  - ISO-A.5.12
+  - ISO-A.5.13
+  soc2: []
+  dpdp:
+  - DPDP-14
+  csf:
+  - CSF-ID.AM-01
+  rationale: Classification and labelling drive both discovery and purpose-limited processing.
+- id: M09
+  iso:
+  - ISO-A.5.14
+  soc2:
+  - SOC2-CC6.7
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.DS-02
+  rationale: Encrypted transfer controls protect personal data in motion across all frameworks.
+- id: M10
+  iso:
+  - ISO-A.5.15
+  soc2:
+  - SOC2-CC6.3
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.AA-01
+  rationale: Least-privilege access rules satisfy access control and security safeguards together.
+- id: M11
+  iso:
+  - ISO-A.5.16
+  soc2:
+  - SOC2-CC6.2
+  dpdp:
+  - DPDP-03
+  csf:
+  - CSF-PR.AA-01
+  rationale: Identity lifecycle and rights handling prevent orphaned access to personal data.
+- id: M12
+  iso:
+  - ISO-A.5.17
+  soc2:
+  - SOC2-CC6.1
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.AA-03
+  rationale: MFA and credential hygiene are direct technical evidence of authentication and safeguards.
+- id: M13
+  iso:
+  - ISO-A.5.18
+  soc2:
+  - SOC2-CC6.3
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.AA-01
+  rationale: Periodic access review and least privilege evidence purpose-limited access.
+- id: M14
+  iso:
+  - ISO-A.5.20
+  soc2:
+  - SOC2-CC9.2
+  dpdp:
+  - DPDP-08
+  csf:
+  - CSF-GV.OC-03
+  rationale: Vendor contracts with privacy and breach clauses satisfy supplier and processor duties.
+- id: M15
+  iso:
+  - ISO-A.5.23
+  soc2:
+  - SOC2-CC6.6
+  dpdp: []
+  csf:
+  - CSF-GV.OC-03
+  rationale: Cloud provider security baseline and shared-responsibility terms cover cloud governance.
+- id: M16
+  iso:
+  - ISO-A.5.24
+  - ISO-A.5.25
+  soc2:
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  dpdp:
+  - DPDP-09
+  csf:
+  - CSF-RS.MA-01
+  - CSF-RS.CO-02
+  rationale: An incident runbook with DPDP notification path is one shared operational document.
+- id: M17
+  iso:
+  - ISO-A.5.33
+  soc2:
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  dpdp:
+  - DPDP-13
+  csf:
+  - CSF-PR.DS-01
+  rationale: Records retention and secure disposal protect data while preserving audit evidence.
+- id: M18
+  iso:
+  - ISO-A.6.3
+  soc2:
+  - SOC2-CC2.2
+  dpdp: []
+  csf:
+  - CSF-GV.RR-02
+  rationale: Security and privacy awareness training records evidence communicated duties.
+- id: M19
+  iso:
+  - ISO-A.8.2
+  soc2:
+  - SOC2-CC6.1
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.AA-03
+  rationale: Privileged account MFA and inventory are shared technical evidence.
+- id: M20
+  iso:
+  - ISO-A.8.3
+  soc2:
+  - SOC2-CC6.6
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.AA-01
+  rationale: Blocking public storage access protects confidentiality and personal data.
+- id: M21
+  iso:
+  - ISO-A.8.5
+  soc2:
+  - SOC2-CC8.1
+  - SOC2-CC6.1
+  dpdp: []
+  csf:
+  - CSF-PR.PS-01
+  rationale: Code-host MFA and branch protection evidence secure development and access.
+- id: M22
+  iso:
+  - ISO-A.8.8
+  soc2:
+  - SOC2-CC7.1
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-ID.RA-01
+  rationale: Dependency and vulnerability management is shared evidence for risk identification.
+- id: M23
+  iso:
+  - ISO-A.8.9
+  soc2:
+  - SOC2-CC4.1
+  dpdp: []
+  csf:
+  - CSF-PR.PS-01
+  rationale: Configuration baseline compliance is monitored through the same config assessment.
+- id: M24
+  iso:
+  - ISO-A.8.12
+  soc2:
+  - SOC2-CC6.1
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.DS-01
+  rationale: Secret scanning and egress controls prevent data leakage and credential exposure.
+- id: M25
+  iso:
+  - ISO-A.8.13
+  soc2:
+  - SOC2-CC7.3
+  - SOC2-A1.2
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-RC.RP-01
+  rationale: Backup and versioning evidence supports recovery and availability objectives.
+- id: M26
+  iso:
+  - ISO-A.8.15
+  soc2:
+  - SOC2-CC7.2
+  - SOC2-CC7.3
+  dpdp:
+  - DPDP-07
+  csf:
+  - CSF-DE.CM-01
+  rationale: Audit logging supports detection, event evaluation and security safeguard evidence.
+- id: M27
+  iso:
+  - ISO-A.8.16
+  soc2:
+  - SOC2-CC7.2
+  dpdp:
+  - DPDP-07
+  csf:
+  - CSF-DE.CM-01
+  rationale: Continuous monitoring and alerting underpin detection across frameworks.
+- id: M28
+  iso:
+  - ISO-A.8.20
+  soc2:
+  - SOC2-CC6.7
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.DS-02
+  rationale: TLS-only and network boundary controls protect data in transit.
+- id: M29
+  iso:
+  - ISO-A.8.24
+  soc2:
+  - SOC2-CC6.1
+  dpdp:
+  - DPDP-06
+  csf:
+  - CSF-PR.DS-01
+  rationale: Encryption at rest is direct evidence for confidentiality and personal-data safeguards.
+- id: M30
+  iso:
+  - ISO-A.8.28
+  soc2:
+  - SOC2-CC8.1
+  dpdp:
+  - DPDP-05
+  csf:
+  - CSF-PR.PS-01
+  rationale: Secret scanning, code review and SAST gates evidence secure coding.
+- id: M31
+  iso:
+  - ISO-A.5.31
+  soc2:
+  - SOC2-CC1.1
+  - SOC2-CC2.1
+  dpdp:
+  - DPDP-01
+  - DPDP-14
+  csf:
+  - CSF-GV.OC-03
+  rationale: A legal obligation register covers notice, rights and cross-border restrictions.
+- id: M32
+  iso:
+  - ISO-A.5.31
+  soc2:
+  - SOC2-CC2.1
+  dpdp:
+  - DPDP-01
+  - DPDP-02
+  csf:
+  - CSF-GV.OC-03
+  rationale: Privacy notice, consent and rights handling are one personal-data protection obligation.
+- id: M33
+  iso:
+  - ISO-A.5.31
+  soc2:
+  - SOC2-CC2.2
+  dpdp:
+  - DPDP-04
+  csf:
+  - CSF-GV.OC-03
+  rationale: A published grievance contact and a maintained legal-obligation register communicate commitments to data principals and regulators.
+- id: M34
+  iso:
+  - ISO-A.5.31
+  soc2:
+  - SOC2-CC2.1
+  dpdp:
+  - DPDP-10
+  csf:
+  - CSF-GV.OC-03
+  rationale: Tracking consent-manager requirements in the legal register and communicating them to teams is a readiness obligation, not a technical control.
+- id: M35
+  iso:
+  - ISO-A.8.12
+  soc2:
+  - SOC2-CC6.7
+  dpdp:
+  - DPDP-11
+  csf:
+  - CSF-PR.DS-01
+  rationale: Restricting egress and data movement protects children's data from behavioural tracking and unauthorised disclosure.
+- id: M36
+  iso:
+  - ISO-A.5.2
+  soc2:
+  - SOC2-CC1.2
+  dpdp:
+  - DPDP-15
+  csf:
+  - CSF-GV.RR-02
+  rationale: Named DPO and accountable owners with board oversight evidence significant-fiduciary accountability, DPIA and audit readiness.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report.title }}</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<header class="cover" id="top">
+  <div class="kicker">GRC-as-Code · Readiness report</div>
+  <h1>{{ report.title }}</h1>
+  <p class="scope">{{ report.scope_statement }}</p>
+  <div class="facts">
+    <div><strong>Snapshot date:</strong> {{ report.date }}</div>
+    <div><strong>Report generated from run:</strong> {{ report.run_id }}</div>
+    <div><strong>Assessment window:</strong> {{ report.window }}</div>
+    <div><strong>Data sources:</strong> {{ evidence_sources | length }} evidence source(s)</div>
+  </div>
+  <p class="disclaimer">{{ report.disclaimer }}</p>
+</header>
+
+{% if report.is_fixture_run %}
+<div class="banner banner-fixture" role="alert">
+  <strong>FIXTURE DATA — not live evidence.</strong>
+  This report was built from clearly labelled offline fixture files in
+  <code>tests/fixtures/</code> (profile: {{ report.fixture_profile or "unknown" }}).
+  No AWS, GitHub, Google Workspace or Microsoft 365 account was connected.
+  Counts and findings describe the fixture bundle only.
+</div>
+{% endif %}
+
+<nav class="toc" aria-label="Table of contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#executive-summary">Executive summary</a></li>
+    <li><a href="#scorecards">Per-theme scorecards</a></li>
+    <li><a href="#gap-register">Gap register</a></li>
+    <li><a href="#evidence-detail">Control matrix &amp; evidence detail</a></li>
+    <li><a href="#trend">Trend over time</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+  </ol>
+</nav>
+
+<main>
+{% include "executive_summary.html" %}
+{% include "scorecards.html" %}
+{% include "gap_register.html" %}
+{% include "evidence_detail.html" %}
+</main>
+
+<footer>
+  <p>{{ report.title }} · generated from <code>results/{{ report.date }}.json</code>; CSS is inlined; no external assets, scripts or trackers.
+  Readiness and gap assessment only — not an audit, certification or legal advice. See <code>docs/threat-model.md</code> and <code>evidence/README.md</code> for handling rules.</p>
+</footer>
+</body>
+</html>

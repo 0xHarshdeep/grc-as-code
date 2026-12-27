@@ -1,0 +1,31 @@
+{
+  "account_id": "111122223333",
+  "calls": [
+    "config:DescribeConfigurationRecorders",
+    "config:DescribeConfigurationRecorderStatus",
+    "config:DescribeConfigRules",
+    "config:DescribeComplianceByConfigRule"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "recorders": [
+      {
+        "all_supported": true,
+        "include_global_resources": true,
+        "name_hash": "b80e1708501e",
+        "recording": true
+      }
+    ],
+    "rules": [
+      {
+        "compliance_type": "COMPLIANT",
+        "name_hash": "ea95cf64e92d"
+      },
+      {
+        "compliance_type": "COMPLIANT",
+        "name_hash": "65598ce2157a"
+      }
+    ]
+  },
+  "region": "ap-south-1"
+}

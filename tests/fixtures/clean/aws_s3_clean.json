@@ -1,0 +1,49 @@
+{
+  "account_id": "111122223333",
+  "calls": [
+    "s3:ListAllMyBuckets",
+    "s3:GetBucketPublicAccessBlock",
+    "s3:GetEncryptionConfiguration",
+    "s3:GetBucketVersioning",
+    "s3:GetBucketPolicy",
+    "s3:GetBucketAcl"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "buckets": [
+      {
+        "acl_public": false,
+        "encryption": {
+          "algorithm": "aws:kms",
+          "kms_key": true
+        },
+        "name_hash": "7dc96f776c84",
+        "policy_denies_insecure_transport": true,
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "versioning": "Enabled"
+      },
+      {
+        "acl_public": false,
+        "encryption": {
+          "algorithm": "aws:kms",
+          "kms_key": true
+        },
+        "name_hash": "4814d92093ac",
+        "policy_denies_insecure_transport": true,
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "versioning": "Enabled"
+      }
+    ]
+  },
+  "region": "ap-south-1"
+}

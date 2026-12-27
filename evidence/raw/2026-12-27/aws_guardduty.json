@@ -1,0 +1,30 @@
+{
+  "account_id": "111122223333",
+  "api_version": "fixture",
+  "calls": [
+    "guardduty:ListDetectors",
+    "guardduty:GetDetector",
+    "guardduty:ListFindings"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "detectors": [
+      {
+        "finding_counts": {
+          "high": 0,
+          "low": 2,
+          "medium": 1
+        },
+        "id_hash": "8b53639f152c",
+        "region": "ap-south-1",
+        "status": "ENABLED"
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/aws_guardduty_clean.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "aws_guardduty"
+}

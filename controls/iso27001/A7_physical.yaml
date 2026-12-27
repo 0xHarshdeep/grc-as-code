@@ -1,0 +1,86 @@
+controls:
+- id: ISO-A.7.1
+  framework: ISO27001:2022
+  ref: A.7.1
+  title: Physical security perimeters protect facilities
+  intent: Physical barriers around offices, server rooms and records storage must be defined and maintained
+    to prevent unauthorised entry.
+  theme: Physical controls
+  severity: medium
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Document perimeter controls for each site holding infrastructure or records, with photos
+    and inspection dates in the evidence folder.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.7.2
+  framework: ISO27001:2022
+  ref: A.7.2
+  title: Entry controls restrict physical access
+  intent: Access to secure areas must require authorised badges or keys, with visitor logs and revocation
+    on exit.
+  theme: Physical controls
+  severity: high
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain badge access lists, visitor sign-in logs and periodic access reviews for server
+    rooms and records areas.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.7.3
+  framework: ISO27001:2022
+  ref: A.7.3
+  title: Offices and facilities are secured
+  intent: Doors, windows, alarms and clean-desk practices must protect assets and information outside
+    secure rooms.
+  theme: Physical controls
+  severity: medium
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Record alarm monitoring, clean-desk checks and facility maintenance schedules, and inspect
+    annually.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.7.4
+  framework: ISO27001:2022
+  ref: A.7.4
+  title: Physical security is monitored
+  intent: CCTV, alarms and guard patrols must monitor secure areas, and recordings must be retained for
+    incident investigation.
+  theme: Physical controls
+  severity: medium
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Keep CCTV coverage and retention policy evidence, record patrol or alarm review logs and
+    note the retention period.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.7.6
+  framework: ISO27001:2022
+  ref: A.7.6
+  title: Secure areas are used safely
+  intent: Rules for working in secure areas prohibit unauthorised recording, device use and lone access,
+    and are communicated to staff and visitors.
+  theme: Physical controls
+  severity: low
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Display secure-area rules at entry points, record visitor briefing and review compliance
+    during facility inspections.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

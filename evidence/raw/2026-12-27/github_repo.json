@@ -1,0 +1,70 @@
+{
+  "account_id": "acme-demo-org",
+  "api_version": "fixture",
+  "calls": [
+    "GET /repos/{owner}/{repo}",
+    "GET /repos/{owner}/{repo}/branches/{branch}/protection",
+    "GET /repos/{owner}/{repo}/secret-scanning/alerts?state=open",
+    "GET /repos/{owner}/{repo}/dependabot/alerts?state=open",
+    "GET /repos/{owner}/{repo}/rulesets"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "repos": [
+      {
+        "branch_protection": {
+          "block_force_push": true,
+          "dismiss_stale": true,
+          "enabled": true,
+          "enforce_admins": true,
+          "require_signed_commits": true,
+          "require_status_checks": true,
+          "required_reviews": 1
+        },
+        "dependabot_alerts_enabled": true,
+        "name_hash": "9d7a42464833",
+        "open_dependabot_critical": 0,
+        "open_secret_alerts": 0,
+        "push_protection_enabled": true,
+        "secret_scanning_enabled": true,
+        "signed_commits_required": true
+      },
+      {
+        "branch_protection": {
+          "block_force_push": true,
+          "dismiss_stale": true,
+          "enabled": true,
+          "enforce_admins": true,
+          "require_signed_commits": true,
+          "require_status_checks": true,
+          "required_reviews": 1
+        },
+        "dependabot_alerts_enabled": true,
+        "name_hash": "82d90a773a82",
+        "open_dependabot_critical": 0,
+        "open_secret_alerts": 0,
+        "push_protection_enabled": true,
+        "secret_scanning_enabled": true,
+        "signed_commits_required": true
+      },
+      {
+        "branch_protection": {
+          "enabled": false
+        },
+        "dependabot_alerts_enabled": false,
+        "name_hash": "cc92b5a61ebc",
+        "open_dependabot_critical": 2,
+        "open_secret_alerts": 1,
+        "push_protection_enabled": false,
+        "secret_scanning_enabled": false,
+        "signed_commits_required": false
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/github_repo_demo.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "github_repo"
+}

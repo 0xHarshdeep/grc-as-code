@@ -1,0 +1,165 @@
+controls:
+- id: SOC2-CC1.1
+  framework: SOC2:TSC
+  ref: CC1.1
+  title: Entity demonstrates commitment to integrity and ethical values
+  intent: Management sets expectations for ethical conduct, conflicts of interest and security behaviour
+    through tone at the top.
+  theme: SOC 2 governance
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish a code of conduct and conflict-of-interest policy, require annual acknowledgement
+    and record management review of exceptions.
+  crosswalk:
+  - ISO-A.5.1
+  - SOC2-CC5.1
+  - DPDP-01
+  - CSF-GV.PO-01
+  - ISO-A.5.31
+  - SOC2-CC2.1
+  - DPDP-14
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC1.2
+  framework: SOC2:TSC
+  ref: CC1.2
+  title: Board or owners oversee internal control
+  intent: Governance bodies receive periodic security, privacy and risk reporting and hold management
+    accountable for control operation.
+  theme: SOC 2 governance
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Schedule quarterly security and risk reviews with the board or founders, with minutes and
+    action tracking.
+  crosswalk:
+  - ISO-A.5.2
+  - DPDP-12
+  - CSF-GV.RR-02
+  - DPDP-15
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC2.1
+  framework: SOC2:TSC
+  ref: CC2.1
+  title: Relevant and reliable information supports reporting
+  intent: Control operators receive accurate, timely information about system changes, incidents and control
+    performance.
+  theme: SOC 2 governance
+  severity: medium
+  owner: Security Team
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Define a control dashboard or weekly report covering incidents, access changes and open
+    gaps, and retain copies as evidence.
+  crosswalk:
+  - ISO-A.5.31
+  - SOC2-CC1.1
+  - DPDP-01
+  - DPDP-14
+  - CSF-GV.OC-03
+  - DPDP-02
+  - DPDP-10
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC2.2
+  framework: SOC2:TSC
+  ref: CC2.2
+  title: Internal communication conveys control responsibilities
+  intent: Policies, responsibilities and incident reporting channels are communicated to all personnel
+    and contractors.
+  theme: SOC 2 governance
+  severity: medium
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish policies on the intranet, include security duties in onboarding and maintain a
+    documented incident reporting channel.
+  crosswalk:
+  - ISO-A.6.3
+  - CSF-GV.RR-02
+  - CSF-GV.OC-03
+  - DPDP-04
+  - ISO-A.5.31
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC3.1
+  framework: SOC2:TSC
+  ref: CC3.1
+  title: Management identifies risks to objectives
+  intent: Management specifies objectives and identifies threats and events that could impair security,
+    availability and privacy.
+  theme: SOC 2 governance
+  severity: high
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a risk register with owners, likelihood, impact and treatment, reviewed quarterly
+    by management.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC3.2
+  framework: SOC2:TSC
+  ref: CC3.2
+  title: Risk assessment considers fraud and changing threats
+  intent: Risk assessments are updated for changes in technology, vendors, regulations and fraud scenarios.
+  theme: SOC 2 governance
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Trigger risk reassessment on major architecture, vendor or regulatory changes and record
+    fraud scenarios in the risk register.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC4.1
+  framework: SOC2:TSC
+  ref: CC4.1
+  title: Control monitoring and evaluation is performed
+  intent: Ongoing monitoring and independent evaluation detect control deficiencies and track remediation.
+  theme: SOC 2 operations
+  severity: high
+  owner: Security Team
+  check: aws_config.required_rules_compliant
+  manual: false
+  evidence_source: aws_config
+  remediation: Enable AWS Config rules for baseline checks, review non-compliant rules weekly and record
+    remediation owners and due dates.
+  crosswalk:
+  - ISO-A.8.9
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC5.1
+  framework: SOC2:TSC
+  ref: CC5.1
+  title: Control activities are selected to mitigate risks
+  intent: Management chooses preventive and detective control activities that address each identified
+    risk.
+  theme: SOC 2 governance
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Map each risk register entry to one or more control activities with owners and evidence
+    expectations, reviewed quarterly.
+  crosswalk:
+  - ISO-A.5.1
+  - SOC2-CC1.1
+  - DPDP-01
+  - CSF-GV.PO-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

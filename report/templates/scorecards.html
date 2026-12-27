@@ -1,0 +1,49 @@
+<section id="scorecards">
+  <h2>2. Per-theme scorecards</h2>
+  <p class="small muted">Each card shows pass/applicable counts, the weighted score, a stacked status bar, and up to three highest-severity open gaps. <code>na</code> controls (mostly manual evidence requests) are shown but excluded from the score.</p>
+  <div class="legend" aria-hidden="true">
+    <span><i style="background:#2e9e5b"></i>Pass</span>
+    <span><i style="background:#d9a300"></i>Partial</span>
+    <span><i style="background:#c94a40"></i>Fail</span>
+    <span><i style="background:#b8c2cf"></i>N/A</span>
+    <span><i style="background:#8c4bc7"></i>Error</span>
+  </div>
+  <div class="grid grid-3">
+    {% for card in scorecards %}
+    <div class="scorecard">
+      <div class="head">
+        <h3>{{ card.theme }}</h3>
+        <span class="score">{{ card.summary.score_pct if card.summary.score_pct is not none else "—" }}%</span>
+      </div>
+      <div class="nums">{{ card.summary.pass }}/{{ card.summary.applicable }} applicable passing · {{ card.summary.total }} total</div>
+      <div class="bar" role="img" aria-label="{{ card.theme }} status distribution: {{ card.summary.pass }} pass, {{ card.summary.partial }} partial, {{ card.summary.fail }} fail, {{ card.summary.na }} na, {{ card.summary.error }} error">
+        {% if card.bar.pass %}<span class="bar-pass" style="width: {{ card.bar.pass }}%" title="Pass {{ card.summary.pass }}"></span>{% endif %}
+        {% if card.bar.partial %}<span class="bar-partial" style="width: {{ card.bar.partial }}%" title="Partial {{ card.summary.partial }}"></span>{% endif %}
+        {% if card.bar.fail %}<span class="bar-fail" style="width: {{ card.bar.fail }}%" title="Fail {{ card.summary.fail }}"></span>{% endif %}
+        {% if card.bar.error %}<span class="bar-error" style="width: {{ card.bar.error }}%" title="Error {{ card.summary.error }}"></span>{% endif %}
+        {% if card.bar.na %}<span class="bar-na" style="width: {{ card.bar.na }}%" title="N/A {{ card.summary.na }}"></span>{% endif %}
+      </div>
+      <div class="nums">
+        {{ card.summary.pass }} pass · {{ card.summary.partial }} partial · {{ card.summary.fail }} fail
+        {% if card.summary.error %} · {{ card.summary.error }} error{% endif %}
+        {% if card.summary.na %} · {{ card.summary.na }} na{% endif %}
+        {% if card.summary.critical_fails or card.summary.high_fails %}
+        · <span class="sev-critical">{{ card.summary.critical_fails }} critical</span> / <span class="sev-high">{{ card.summary.high_fails }} high</span> gaps
+        {% endif %}
+      </div>
+      {% if card.open_gaps %}
+      <ul class="gaps">
+        {% for g in card.open_gaps %}
+        <li><a href="#control-{{ g.control_id | anchor }}">{{ g.control_id }}</a> — {{ g.title }} <span class="sev sev-{{ g.severity }}">({{ g.severity }}, {{ g.status }})</span></li>
+        {% endfor %}
+      </ul>
+      {% if card.open_gap_count > card.open_gaps | length %}
+      <div class="small muted">+ {{ card.open_gap_count - (card.open_gaps | length) }} more open gap(s) in the <a href="#gap-register">gap register</a>.</div>
+      {% endif %}
+      {% else %}
+      <div class="small muted">No open gaps.</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

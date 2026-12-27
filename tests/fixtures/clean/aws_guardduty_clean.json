@@ -1,0 +1,24 @@
+{
+  "account_id": "111122223333",
+  "calls": [
+    "guardduty:ListDetectors",
+    "guardduty:GetDetector",
+    "guardduty:ListFindings"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "detectors": [
+      {
+        "finding_counts": {
+          "high": 0,
+          "low": 2,
+          "medium": 1
+        },
+        "id_hash": "8b53639f152c",
+        "region": "ap-south-1",
+        "status": "ENABLED"
+      }
+    ]
+  },
+  "region": "ap-south-1"
+}

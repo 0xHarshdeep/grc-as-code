@@ -1,0 +1,104 @@
+controls:
+- id: SOC2-CC7.1
+  framework: SOC2:TSC
+  ref: CC7.1
+  title: Configuration and vulnerability detection is operating
+  intent: The organisation detects configuration weaknesses and vulnerabilities in its technical estate.
+  theme: SOC 2 CC7 operations
+  severity: high
+  owner: AppSec
+  check: github.dependabot_enabled
+  manual: false
+  evidence_source: github_repo
+  remediation: Enable Dependabot alerts across repositories, run periodic dependency and infrastructure
+    scans and track findings to closure.
+  crosswalk:
+  - ISO-A.8.8
+  - DPDP-05
+  - CSF-ID.RA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC7.2
+  framework: SOC2:TSC
+  ref: CC7.2
+  title: Monitoring detects security anomalies
+  intent: System monitoring identifies anomalies, indicators of compromise and unusual behaviour for investigation.
+  theme: SOC 2 CC7 operations
+  severity: high
+  owner: Cloud Platform
+  check: aws_guardduty.detector_enabled
+  manual: false
+  evidence_source: aws_guardduty
+  remediation: Enable GuardDuty in all regions, route findings to incident triage and review detector
+    health monthly.
+  crosswalk:
+  - ISO-A.5.7
+  - CSF-ID.RA-02
+  - CSF-DE.AE-02
+  - ISO-A.8.15
+  - SOC2-CC7.3
+  - DPDP-07
+  - CSF-DE.CM-01
+  - ISO-A.8.16
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC7.3
+  framework: SOC2:TSC
+  ref: CC7.3
+  title: Security events are evaluated
+  intent: Events are evaluated to determine whether they represent incidents and to scope impact.
+  theme: SOC 2 CC7 operations
+  severity: high
+  owner: Cloud Platform
+  check: aws_cloudtrail.immutable_storage
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Deliver CloudTrail logs to protected storage with validation enabled so event investigation
+    evidence is tamper-evident.
+  crosswalk:
+  - ISO-A.5.24
+  - ISO-A.5.25
+  - SOC2-CC7.4
+  - DPDP-09
+  - CSF-RS.MA-01
+  - CSF-RS.CO-02
+  - ISO-A.5.33
+  - DPDP-13
+  - CSF-PR.DS-01
+  - ISO-A.8.13
+  - SOC2-A1.2
+  - DPDP-05
+  - CSF-RC.RP-01
+  - ISO-A.8.15
+  - SOC2-CC7.2
+  - DPDP-07
+  - CSF-DE.CM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: SOC2-CC7.4
+  framework: SOC2:TSC
+  ref: CC7.4
+  title: Incident response program is executed
+  intent: The organisation responds to incidents using a documented program that includes containment,
+    communication and reporting.
+  theme: SOC 2 CC7 operations
+  severity: high
+  owner: Security Team
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain and test an incident response plan with roles, communication templates and DPDP/CERT-In
+    reporting steps.
+  crosswalk:
+  - ISO-A.5.5
+  - DPDP-09
+  - CSF-RS.CO-02
+  - ISO-A.5.24
+  - ISO-A.5.25
+  - SOC2-CC7.3
+  - CSF-RS.MA-01
+  - ISO-A.5.33
+  - DPDP-13
+  - CSF-PR.DS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

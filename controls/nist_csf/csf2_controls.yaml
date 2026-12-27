@@ -1,0 +1,375 @@
+controls:
+- id: CSF-GV.RR-02
+  framework: NIST:CSF2.0
+  ref: GV.RR-02
+  title: Security roles and responsibilities are established
+  intent: Cybersecurity roles, responsibilities and authorities are defined, communicated and reviewed.
+  theme: CSF Govern (GV)
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a cybersecurity responsibility matrix and include it in onboarding and annual
+    policy review.
+  crosswalk:
+  - ISO-A.5.2
+  - SOC2-CC1.2
+  - DPDP-12
+  - ISO-A.6.3
+  - SOC2-CC2.2
+  - DPDP-15
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-GV.PO-01
+  framework: NIST:CSF2.0
+  ref: GV.PO-01
+  title: Policy for managing cybersecurity risk is established
+  intent: Organisational cybersecurity policy is established, communicated and maintained with management
+    direction.
+  theme: CSF Govern (GV)
+  severity: high
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish an approved cybersecurity policy with review cadence and staff acknowledgement
+    records.
+  crosswalk:
+  - ISO-A.5.1
+  - SOC2-CC1.1
+  - SOC2-CC5.1
+  - DPDP-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-GV.RM-01
+  framework: NIST:CSF2.0
+  ref: GV.RM-01
+  title: Risk management objectives are established
+  intent: Risk management objectives and risk appetite are agreed by leadership and used to prioritise
+    security work.
+  theme: CSF Govern (GV)
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Document risk appetite statements and record quarterly risk review decisions with owners.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-GV.OC-03
+  framework: NIST:CSF2.0
+  ref: GV.OC-03
+  title: Legal, regulatory and contractual requirements are understood
+  intent: Legal, regulatory and contractual cybersecurity and privacy obligations are identified and tracked.
+  theme: CSF Govern (GV)
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain an obligation register covering DPDP Act 2023, contractual security terms and
+    sector rules, reviewed quarterly.
+  crosswalk:
+  - ISO-A.5.20
+  - SOC2-CC9.2
+  - DPDP-08
+  - ISO-A.5.23
+  - SOC2-CC6.6
+  - ISO-A.5.31
+  - SOC2-CC1.1
+  - SOC2-CC2.1
+  - DPDP-01
+  - DPDP-14
+  - DPDP-02
+  - DPDP-04
+  - DPDP-10
+  - SOC2-CC2.2
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-ID.AM-01
+  framework: NIST:CSF2.0
+  ref: ID.AM-01
+  title: Inventories of hardware, software and data assets are maintained
+  intent: Asset inventories identify systems, services and data stores in scope of cybersecurity risk
+    management.
+  theme: CSF Identify (ID)
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.bucket_count_expected
+  manual: false
+  evidence_source: aws_s3
+  remediation: Register S3 buckets and other data stores with owner and classification, and reconcile
+    the inventory against cloud discovery.
+  crosswalk:
+  - ISO-A.5.9
+  - SOC2-CC6.1
+  - DPDP-14
+  - ISO-A.5.12
+  - ISO-A.5.13
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-ID.RA-01
+  framework: NIST:CSF2.0
+  ref: ID.RA-01
+  title: Vulnerabilities in assets are identified
+  intent: Vulnerabilities in software, dependencies and configurations are identified and recorded for
+    risk-based remediation.
+  theme: CSF Identify (ID)
+  severity: high
+  owner: AppSec
+  check: github.dependabot_no_critical_open
+  manual: false
+  evidence_source: github_repo
+  remediation: Enable dependency scanning, triage critical findings by SLA and track remediation in issue
+    tracker.
+  crosswalk:
+  - ISO-A.8.8
+  - SOC2-CC7.1
+  - DPDP-05
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-ID.RA-02
+  framework: NIST:CSF2.0
+  ref: ID.RA-02
+  title: Threat intelligence is received and analysed
+  intent: Threat intelligence from vendors, CERT-In and community sources is received, analysed and used
+    to identify exposure.
+  theme: CSF Identify (ID)
+  severity: medium
+  owner: Security Team
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Record threat feed subscriptions, review cadence and examples of advisories that changed
+    priorities or detections.
+  crosswalk:
+  - ISO-A.5.7
+  - SOC2-CC7.2
+  - CSF-DE.AE-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-PR.AA-01
+  framework: NIST:CSF2.0
+  ref: PR.AA-01
+  title: Identities and credentials are managed
+  intent: Identities are issued and managed with least privilege, and access is reviewed and revoked when
+    no longer needed.
+  theme: CSF Protect (PR)
+  severity: high
+  owner: Cloud Platform
+  check: aws_iam.least_privilege_admin
+  manual: false
+  evidence_source: aws_iam
+  remediation: Provision access through scoped roles, remove direct admin policies from users and review
+    entitlements quarterly.
+  crosswalk:
+  - ISO-A.5.3
+  - SOC2-CC6.3
+  - ISO-A.5.15
+  - DPDP-05
+  - ISO-A.5.16
+  - SOC2-CC6.2
+  - DPDP-03
+  - ISO-A.5.18
+  - ISO-A.8.3
+  - SOC2-CC6.6
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-PR.AA-03
+  framework: NIST:CSF2.0
+  ref: PR.AA-03
+  title: Users, services and hardware are authenticated
+  intent: Authentication mechanisms such as MFA confirm identity before access to systems and data.
+  theme: CSF Protect (PR)
+  severity: critical
+  owner: Cloud Platform
+  check: aws_iam.users_mfa_enabled
+  manual: false
+  evidence_source: aws_iam
+  remediation: Enforce MFA for all console users and admin roles, and monitor for credentials without
+    a second factor.
+  crosswalk:
+  - ISO-A.5.17
+  - SOC2-CC6.1
+  - DPDP-05
+  - ISO-A.8.2
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-PR.PS-01
+  framework: NIST:CSF2.0
+  ref: PR.PS-01
+  title: Configuration management practices are established
+  intent: Configuration management baselines are defined and enforced across platforms and code repositories.
+  theme: CSF Protect (PR)
+  severity: high
+  owner: AppSec
+  check: github.branch_protection_enabled
+  manual: false
+  evidence_source: github_repo
+  remediation: Protect default branches with required reviews and force-push blocks, and maintain infrastructure-as-code
+    baselines.
+  crosswalk:
+  - ISO-A.5.8
+  - SOC2-CC8.1
+  - DPDP-14
+  - ISO-A.8.5
+  - SOC2-CC6.1
+  - ISO-A.8.9
+  - SOC2-CC4.1
+  - ISO-A.8.28
+  - DPDP-05
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-PR.DS-01
+  framework: NIST:CSF2.0
+  ref: PR.DS-01
+  title: Data-at-rest is protected
+  intent: Data at rest is protected through encryption, access controls and storage configuration.
+  theme: CSF Protect (PR)
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.default_encryption
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable default encryption on every bucket and database, restrict access and document key
+    management.
+  crosswalk:
+  - ISO-A.5.33
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - DPDP-13
+  - ISO-A.8.12
+  - SOC2-CC6.1
+  - DPDP-05
+  - ISO-A.8.24
+  - DPDP-06
+  - DPDP-11
+  - SOC2-CC6.7
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-PR.DS-02
+  framework: NIST:CSF2.0
+  ref: PR.DS-02
+  title: Data-in-transit is protected
+  intent: Data moving across networks is protected with encryption and authenticated channels.
+  theme: CSF Protect (PR)
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.tls_only_policy
+  manual: false
+  evidence_source: aws_s3
+  remediation: Deny insecure transport in bucket policies and enforce TLS on public and internal endpoints.
+  crosswalk:
+  - ISO-A.5.14
+  - SOC2-CC6.7
+  - DPDP-05
+  - ISO-A.8.20
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-DE.CM-01
+  framework: NIST:CSF2.0
+  ref: DE.CM-01
+  title: Networks and cloud environments are monitored
+  intent: Network and cloud activity is continuously monitored for anomalous or unauthorised events.
+  theme: CSF Detect (DE)
+  severity: high
+  owner: Cloud Platform
+  check: aws_cloudtrail.logging_active
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Keep CloudTrail logging active in all regions and alert on unusual control-plane activity.
+  crosswalk:
+  - ISO-A.8.15
+  - SOC2-CC7.2
+  - SOC2-CC7.3
+  - DPDP-07
+  - ISO-A.8.16
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-DE.AE-02
+  framework: NIST:CSF2.0
+  ref: DE.AE-02
+  title: Potentially adverse events are analysed
+  intent: Detected events are analysed to understand activity, scope and potential impact.
+  theme: CSF Detect (DE)
+  severity: high
+  owner: Cloud Platform
+  check: aws_guardduty.detector_enabled
+  manual: false
+  evidence_source: aws_guardduty
+  remediation: Enable GuardDuty across regions and triage findings through a documented analysis workflow.
+  crosswalk:
+  - ISO-A.5.7
+  - SOC2-CC7.2
+  - CSF-ID.RA-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-RS.MA-01
+  framework: NIST:CSF2.0
+  ref: RS.MA-01
+  title: Incident response plan is executed
+  intent: The incident response plan is activated and managed through detection, response and recovery
+    phases.
+  theme: CSF Respond (RS)
+  severity: high
+  owner: Security Team
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain an incident response plan with severity tiers, roles, communication and post-incident
+    review, tested annually.
+  crosswalk:
+  - ISO-A.5.24
+  - ISO-A.5.25
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - DPDP-09
+  - CSF-RS.CO-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-RS.CO-02
+  framework: NIST:CSF2.0
+  ref: RS.CO-02
+  title: Incidents are reported to stakeholders and authorities
+  intent: Internal stakeholders, regulators and affected parties are notified according to legal and contractual
+    requirements.
+  theme: CSF Respond (RS)
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Document notification paths for CERT-In, DPB, customers and insurers with templates and
+    owner contacts.
+  crosswalk:
+  - ISO-A.5.5
+  - SOC2-CC7.4
+  - DPDP-09
+  - ISO-A.5.24
+  - ISO-A.5.25
+  - SOC2-CC7.3
+  - CSF-RS.MA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: CSF-RC.RP-01
+  framework: NIST:CSF2.0
+  ref: RC.RP-01
+  title: Recovery plan is executed after an incident
+  intent: Recovery plans restore affected systems and data and are exercised to confirm they work.
+  theme: CSF Recover (RC)
+  severity: medium
+  owner: Cloud Platform
+  check: aws_s3.versioning_enabled
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable versioning on critical S3 buckets, keep recovery runbooks and record restore drill
+    outcomes.
+  crosswalk:
+  - ISO-A.8.13
+  - SOC2-CC7.3
+  - SOC2-A1.2
+  - DPDP-05
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

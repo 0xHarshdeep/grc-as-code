@@ -1,0 +1,361 @@
+controls:
+- id: ISO-A.8.1
+  framework: ISO27001:2022
+  ref: A.8.1
+  title: User endpoint devices are secured
+  intent: Laptops and mobile devices holding organisational or personal data must be encrypted, patched,
+    locked and managed.
+  theme: Technological controls
+  severity: high
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Enforce disk encryption, screen lock, automatic patching and mobile device management on
+    all endpoints, and report compliance monthly.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.2
+  framework: ISO27001:2022
+  ref: A.8.2
+  title: Privileged access rights are controlled
+  intent: Privileged accounts must be inventoried, require strong MFA, be used only for admin tasks and
+    be monitored.
+  theme: Technological controls
+  severity: critical
+  owner: Cloud Platform
+  check: aws_iam.admin_users_mfa
+  manual: false
+  evidence_source: aws_iam
+  remediation: Enforce MFA on all admin-class IAM users, remove standing admin from daily identities and
+    log privileged actions through CloudTrail.
+  crosswalk:
+  - SOC2-CC6.1
+  - DPDP-05
+  - CSF-PR.AA-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.3
+  framework: ISO27001:2022
+  ref: A.8.3
+  title: Access to information and systems is restricted
+  intent: Information and systems must be protected from general access through least privilege, network
+    boundaries and public-exposure guards.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.no_public_acl
+  manual: false
+  evidence_source: aws_s3
+  remediation: Remove public and authenticated-user grants from S3 ACLs, enable Block Public Access and
+    review bucket policies for wildcard principals.
+  crosswalk:
+  - SOC2-CC6.6
+  - DPDP-05
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.5
+  framework: ISO27001:2022
+  ref: A.8.5
+  title: Secure authentication is enforced on source control
+  intent: Code-host accounts must require two-factor authentication and protected branches must block
+    force pushes and unreviewed merges.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.org_mfa_required
+  manual: false
+  evidence_source: github_org
+  remediation: Enable 'Require two-factor authentication' in GitHub organisation settings and enable branch
+    protection on the default branch.
+  crosswalk:
+  - SOC2-CC8.1
+  - SOC2-CC6.1
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.7
+  framework: ISO27001:2022
+  ref: A.8.7
+  title: Protection against malware is deployed
+  intent: Endpoints and servers must run anti-malware or equivalent hardening with current definitions
+    and monitoring.
+  theme: Technological controls
+  severity: high
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Deploy endpoint protection with automatic updates to all staff and production hosts, record
+    coverage percentage and alert on stale agents.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.8
+  framework: ISO27001:2022
+  ref: A.8.8
+  title: Technical vulnerabilities are managed
+  intent: Vulnerability and dependency alerts must be enabled, triaged by severity and remediated within
+    defined timelines.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.dependabot_no_critical_open
+  manual: false
+  evidence_source: github_repo
+  remediation: Enable Dependabot alerts and automated security updates, define remediation SLAs by severity
+    and track open critical alerts to closure.
+  crosswalk:
+  - SOC2-CC7.1
+  - DPDP-05
+  - CSF-ID.RA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.9
+  framework: ISO27001:2022
+  ref: A.8.9
+  title: Configuration management uses hardened baselines
+  intent: Cloud and SaaS configurations must follow documented secure baselines and account-level guardrails
+    such as password policy and logging.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_iam.password_policy_strong
+  manual: false
+  evidence_source: aws_iam
+  remediation: Configure an IAM account password policy with minimum length, reuse prevention, maximum
+    age and complexity, and compare other settings to a baseline.
+  crosswalk:
+  - SOC2-CC4.1
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.10
+  framework: ISO27001:2022
+  ref: A.8.10
+  title: Information is deleted when no longer required
+  intent: Personal and confidential data must be securely erased or de-identified once its purpose or
+    retention period ends.
+  theme: Technological controls
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Document a retention schedule and deletion job evidence, including storage snapshots and
+    backups, and verify erasure on withdrawal requests.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.12
+  framework: ISO27001:2022
+  ref: A.8.12
+  title: Data leakage prevention is applied to egress
+  intent: Sensitive data must be protected from unauthorised disclosure through secret scanning, egress
+    restrictions and classification-aware controls.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.secret_alerts_no_open
+  manual: false
+  evidence_source: github_repo
+  remediation: Enable secret scanning and push protection, triage open alerts immediately, rotate any
+    exposed credential and add pre-commit secret checks.
+  crosswalk:
+  - SOC2-CC6.1
+  - DPDP-05
+  - CSF-PR.DS-01
+  - DPDP-11
+  - SOC2-CC6.7
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.13
+  framework: ISO27001:2022
+  ref: A.8.13
+  title: Information backup supports recovery
+  intent: Backups of critical and personal data must be taken, protected and restorable within recovery
+    objectives.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.versioning_enabled
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable versioning on S3 buckets holding critical data, document backup schedules and run
+    periodic restore tests with recorded results.
+  crosswalk:
+  - SOC2-CC7.3
+  - SOC2-A1.2
+  - DPDP-05
+  - CSF-RC.RP-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.14
+  framework: ISO27001:2022
+  ref: A.8.14
+  title: Redundancy maintains availability
+  intent: Critical systems and data must be designed with redundant capacity, multi-region or multi-zone
+    deployment and tested failover.
+  theme: Technological controls
+  severity: medium
+  owner: Cloud Platform
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Record architecture redundancy, availability zone coverage and failover test results for
+    each critical service.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.15
+  framework: ISO27001:2022
+  ref: A.8.15
+  title: Logging captures security-relevant activity
+  intent: Audit logs must be enabled, protected from tampering and retained for investigation and compliance.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_cloudtrail.log_validation
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Enable CloudTrail log file validation, deliver logs to a restricted bucket and retain them
+    for at least 180 days as required in India.
+  crosswalk:
+  - SOC2-CC7.2
+  - SOC2-CC7.3
+  - DPDP-07
+  - CSF-DE.CM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.16
+  framework: ISO27001:2022
+  ref: A.8.16
+  title: Monitoring activities detect anomalies
+  intent: Logging and monitoring must be continuously active, with alerts routed to an owner who can respond.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_cloudtrail.logging_active
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Ensure a CloudTrail trail is actively logging in every region, send logs to CloudWatch
+    and alert on control-plane changes.
+  crosswalk:
+  - SOC2-CC7.2
+  - DPDP-07
+  - CSF-DE.CM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.18
+  framework: ISO27001:2022
+  ref: A.8.18
+  title: Privileged utility programs are controlled
+  intent: Tools that can bypass application or system controls must be restricted to authorised administrators
+    and monitored.
+  theme: Technological controls
+  severity: medium
+  owner: Cloud Platform
+  check: aws_iam.role_trust_restricted
+  manual: false
+  evidence_source: aws_iam
+  remediation: Restrict IAM role trust policies to known principals, avoid wildcard trusts and review
+    roles named for administration quarterly.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.20
+  framework: ISO27001:2022
+  ref: A.8.20
+  title: Networks are secured and segregated
+  intent: Network security controls must protect internal services and prevent unencrypted or unauthorised
+    traffic across boundaries.
+  theme: Technological controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.tls_only_policy
+  manual: false
+  evidence_source: aws_s3
+  remediation: Deny insecure transport on storage bucket policies, use private subnets and security groups
+    for services and review network exposure quarterly.
+  crosswalk:
+  - SOC2-CC6.7
+  - DPDP-05
+  - CSF-PR.DS-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.24
+  framework: ISO27001:2022
+  ref: A.8.24
+  title: Cryptography protects data at rest and in transit
+  intent: Personal and confidential data must be encrypted at rest and in transit with managed keys and
+    documented key rotation.
+  theme: Technological controls
+  severity: critical
+  owner: Cloud Platform
+  check: aws_s3.default_encryption
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable default server-side encryption on every S3 bucket, prefer KMS customer-managed keys
+    for sensitive data and document key rotation.
+  crosswalk:
+  - SOC2-CC6.1
+  - DPDP-06
+  - CSF-PR.DS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.25
+  framework: ISO27001:2022
+  ref: A.8.25
+  title: Secure development lifecycle is followed
+  intent: Development, build and release processes must include security gates, reviewed dependencies
+    and restricted CI/CD actions.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.actions_permissions_restricted
+  manual: false
+  evidence_source: github_org
+  remediation: Restrict GitHub Actions to approved or local actions, pin third-party actions by commit
+    SHA and require review for workflow changes.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.28
+  framework: ISO27001:2022
+  ref: A.8.28
+  title: Secure coding prevents credential and data exposure
+  intent: Code must be written and scanned to prevent secrets, injection and other common weaknesses reaching
+    production.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.secret_scanning_enabled
+  manual: false
+  evidence_source: github_repo
+  remediation: Enable secret scanning on all repositories, add SAST and dependency review checks to pull
+    requests and train developers on secure coding.
+  crosswalk:
+  - SOC2-CC8.1
+  - DPDP-05
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.8.32
+  framework: ISO27001:2022
+  ref: A.8.32
+  title: Changes are managed through an approved process
+  intent: All significant changes to systems and code must be planned, reviewed, tested and approved before
+    deployment.
+  theme: Technological controls
+  severity: high
+  owner: AppSec
+  check: github.branch_reviews_required
+  manual: false
+  evidence_source: github_repo
+  remediation: Require pull-request review with stale-approval dismissal on protected branches and maintain
+    a change log for infrastructure changes.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

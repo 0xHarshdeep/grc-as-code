@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grc-as-code"
+version = "0.1.0"
+description = "Compliance-as-code for ISO/IEC 27001:2022, SOC 2, India DPDP Act 2023 and NIST CSF 2.0"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT (code); CC-BY-4.0 (docs)"}
+dependencies = [
+    "jinja2>=3.1",
+    "PyYAML>=6.0",
+    "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+include = ["checks*", "connectors*", "engine*", "policy_mapper*", "report*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv", "report/out"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402", "F401"]
+"scripts/*" = ["E402", "F401"]

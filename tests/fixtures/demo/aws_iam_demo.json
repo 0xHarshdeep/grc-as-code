@@ -1,0 +1,80 @@
+{
+  "account_id": "444455556666",
+  "calls": [
+    "sts:GetCallerIdentity",
+    "iam:ListUsers",
+    "iam:ListMFADevices",
+    "iam:ListAccessKeys",
+    "iam:ListAttachedUserPolicies",
+    "iam:ListRoles",
+    "iam:GetAccountSummary",
+    "iam:GetAccountPasswordPolicy"
+  ],
+  "collected_at": "2026-12-27T02:31:07+05:30",
+  "data": {
+    "password_policy": {
+      "configured": true,
+      "max_age_days": 90,
+      "min_length": 14,
+      "require_lowercase": true,
+      "require_numbers": true,
+      "require_symbols": true,
+      "require_uppercase": true,
+      "reuse_prevention": 24
+    },
+    "roles": [
+      {
+        "has_wildcard_admin": false,
+        "id_hash": "82f3e9c695dc",
+        "trust_principal_count": 1
+      }
+    ],
+    "root_access_keys_present": false,
+    "root_mfa_enabled": true,
+    "users": [
+      {
+        "access_keys": [],
+        "console_access": true,
+        "id_hash": "bb82030dbc2b",
+        "is_admin": true,
+        "last_activity_days": 5,
+        "mfa_enabled": true
+      },
+      {
+        "access_keys": [
+          {
+            "age_days": 42,
+            "status": "Active"
+          }
+        ],
+        "console_access": true,
+        "id_hash": "6ca202c88e54",
+        "is_admin": false,
+        "last_activity_days": 12,
+        "mfa_enabled": true
+      },
+      {
+        "access_keys": [],
+        "console_access": true,
+        "id_hash": "011e39efe225",
+        "is_admin": false,
+        "last_activity_days": 30,
+        "mfa_enabled": true
+      },
+      {
+        "access_keys": [
+          {
+            "age_days": 2,
+            "status": "Active"
+          }
+        ],
+        "console_access": true,
+        "id_hash": "4a2deb54a39b",
+        "is_admin": false,
+        "last_activity_days": 3,
+        "mfa_enabled": false
+      }
+    ]
+  },
+  "region": "ap-south-1"
+}

@@ -1,0 +1,44 @@
+<section id="gap-register">
+  <h2>3. Gap register</h2>
+  <p class="small muted">Actionable open findings (<code>fail</code> and <code>partial</code>), sorted by severity then status. Evidence links point to the raw JSON under <code>evidence/raw/{{ report.date }}/</code> (or the manual evidence folder) and show the first bytes of its SHA-256. First seen / last changed come from committed snapshots (this run when no history exists).</p>
+  {% if gaps %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Framework ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Evidence</th>
+        <th>Remediation</th>
+        <th>First seen / last changed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in gaps %}
+      <tr>
+        <td class="nowrap"><a href="#control-{{ g.control_id | anchor }}"><code>{{ g.control_id }}</code></a></td>
+        <td class="nowrap">{{ g.framework }}<br><span class="small muted">{{ g.ref }}</span></td>
+        <td><strong>{{ g.title }}</strong><div class="small muted">{{ g.reason }}</div></td>
+        <td class="nowrap"><span class="badge badge-{{ g.status }}">{{ g.status | status_icon }} {{ g.status | status_label }}</span></td>
+        <td class="nowrap"><span class="sev sev-{{ g.severity }}">{{ g.severity }}</span></td>
+        <td>{{ g.owner }}</td>
+        <td>
+          {% if g.evidence_ref %}
+          <a class="evidence-link" href="{{ g.evidence_ref | evidence_href }}">{{ g.evidence_ref }}</a>
+          {% if g.evidence_collected_at %}<div class="small muted">{{ g.evidence_collected_at }}</div>{% endif %}
+          {% if g.evidence_sha256 %}<div class="hash" title="{{ g.evidence_sha256 }}">sha256:{{ g.evidence_sha256[:16] }}…</div>{% endif %}
+          {% else %}<span class="muted">—</span>{% endif %}
+        </td>
+        <td>{{ g.remediation }}</td>
+        <td class="nowrap small">{{ gap_history.get(g.control_id, {}).get("first_seen", report.date) }}<br><span class="muted">changed {{ gap_history.get(g.control_id, {}).get("last_changed", report.date) }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No open gaps: every applicable control passed.</p>
+  {% endif %}
+</section>

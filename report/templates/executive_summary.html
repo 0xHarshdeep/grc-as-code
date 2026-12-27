@@ -1,0 +1,102 @@
+<section id="executive-summary">
+  <h2>1. Executive summary</h2>
+  <p class="headline">
+    {{ summary.pass }} of {{ summary.applicable }} applicable controls are passing
+    ({{ summary.score_pct if summary.score_pct is not none else "—" }}% weighted)
+    · {{ summary.critical_fails }} critical and {{ summary.high_fails }} high gap(s) open
+    · {{ manual_open }} manual evidence request(s) open
+  </p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="n">{{ summary.pass }}</div><div class="l">Pass</div></div>
+    <div class="kpi"><div class="n">{{ summary.partial }}</div><div class="l">Partial</div></div>
+    <div class="kpi"><div class="n">{{ summary.fail }}</div><div class="l">Fail</div></div>
+    <div class="kpi"><div class="n">{{ summary.na }}</div><div class="l">N/A (incl. manual)</div></div>
+    <div class="kpi"><div class="n">{{ summary.error }}</div><div class="l">Error</div></div>
+    <div class="kpi"><div class="n">{{ summary.score_pct if summary.score_pct is not none else "—" }}%</div><div class="l">Weighted score</div></div>
+  </div>
+  <p class="small muted">
+    Denominator: {{ summary.applicable }} applicable of {{ summary.total }} catalogue controls.
+    Weighted score = {{ summary.weighted_passed }} / {{ summary.weighted_applicable }} severity-weighted points
+    (critical=4, high=3, medium=2, low=1; <code>na</code> excluded). Raw pass rate:
+    {{ summary.raw_pass_pct if summary.raw_pass_pct is not none else "—" }}%.
+  </p>
+
+  <h3>Top risky findings</h3>
+  {% if top_findings %}
+  <ol class="finding-list">
+    {% for g in top_findings %}
+    <li>
+      <strong>{{ g.title }}</strong> — {{ g.intent }}
+      <span class="meta">
+        Owner: {{ g.owner }} · Severity: <span class="sev sev-{{ g.severity }}">{{ g.severity }}</span>
+        · Status: {{ g.status | status_icon }} {{ g.status | status_label }}
+        · Current gap: {{ g.reason }}
+        <sup><a href="#fn-{{ loop.index }}" aria-label="see control code footnote {{ loop.index }}">{{ loop.index }}</a></sup>
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+  <ol class="footnotes">
+    {% for g in top_findings %}
+    <li id="fn-{{ loop.index }}">{{ g.control_id }} ({{ g.framework }} {{ g.ref }}){% if g.crosswalk %} · crosswalk: {{ g.crosswalk | join(", ") }}{% endif %} · <a href="#control-{{ g.control_id | anchor }}">full matrix row</a></li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p>No open fail/partial gaps in this run.</p>
+  {% endif %}
+
+  <h3>What changed since the previous snapshot</h3>
+  {% if change.previous_date %}
+  <p>
+    Compared with {{ change.previous_date }}: <strong>{{ change.counts.new_failures }}</strong> new failure(s)
+    ({{ change.counts.new_high_or_critical }} high/critical), <strong>{{ change.counts.fixed }}</strong> fixed,
+    {{ change.counts.status_changes }} status change(s), {{ change.counts.newly_partial }} newly partial,
+    {{ change.counts.evidence_changed }} evidence-hash change(s),
+    score {{ change.score_change.from if change.score_change.from is not none else "—" }}%
+    → {{ change.score_change.to if change.score_change.to is not none else "—" }}%.
+  </p>
+  {% if change.new_high_or_critical_list %}
+  <p class="small"><strong>New high/critical failures:</strong></p>
+  <ul class="small">
+    {% for f in change.new_high_or_critical_list %}
+    <li>{{ f.control_id }} — <span class="sev sev-{{ f.severity }}">{{ f.severity }}</span> (was {{ f.previous_status }}): {{ f.reason }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="small muted">No new high or critical failures versus the previous snapshot.</p>
+  {% endif %}
+  {% else %}
+  <p>No earlier snapshot exists for this date — this report is the baseline.</p>
+  {% endif %}
+
+  <h3>Framework coverage</h3>
+  <div class="grid grid-2">
+    {% for fw in framework_cards %}
+    <div class="scorecard">
+      <div class="head">
+        <h3>{{ fw.framework }}</h3>
+        <span class="score">{{ fw.summary.score_pct if fw.summary.score_pct is not none else "—" }}%</span>
+      </div>
+      <div class="nums">{{ fw.summary.pass }} pass · {{ fw.summary.partial }} partial · {{ fw.summary.fail }} fail · {{ fw.summary.na }} na · {{ fw.summary.error }} error — {{ fw.summary.applicable }}/{{ fw.summary.total }} applicable</div>
+      <div class="bar" role="img" aria-label="{{ fw.framework }} status distribution">
+        {% if fw.bar.pass %}<span class="bar-pass" style="width: {{ fw.bar.pass }}%" title="Pass {{ fw.summary.pass }}"></span>{% endif %}
+        {% if fw.bar.partial %}<span class="bar-partial" style="width: {{ fw.bar.partial }}%" title="Partial {{ fw.summary.partial }}"></span>{% endif %}
+        {% if fw.bar.fail %}<span class="bar-fail" style="width: {{ fw.bar.fail }}%" title="Fail {{ fw.summary.fail }}"></span>{% endif %}
+        {% if fw.bar.error %}<span class="bar-error" style="width: {{ fw.bar.error }}%" title="Error {{ fw.summary.error }}"></span>{% endif %}
+        {% if fw.bar.na %}<span class="bar-na" style="width: {{ fw.bar.na }}%" title="N/A {{ fw.summary.na }}"></span>{% endif %}
+      </div>
+      <div class="small muted">{{ fw.summary.critical_fails }} critical gap(s) · {{ fw.summary.high_fails }} high gap(s)</div>
+    </div>
+    {% endfor %}
+  </div>
+  <h3>Scope and limitations</h3>
+  <ul class="small">
+    <li>Readiness and gap assessment only — <strong>not an audit opinion, certification or legal advice</strong>.</li>
+    <li>{{ manual_open }} manual-only control(s) return <code>na</code> ("manual evidence required") until human evidence is uploaded; they are excluded from the score.</li>
+    <li>{{ summary.error }} control(s) returned <code>error</code>; an error is never counted as a pass.</li>
+    <li>{% if report.is_fixture_run %}Evidence is offline fixture data authored for this project; no live cloud or SaaS account was connected.{% else %}Evidence comes from the collected snapshot under <code>evidence/raw/{{ report.date }}/</code>; controls outside the configured connectors were not tested.{% endif %}</li>
+    <li>DPDP control wording is a technical readiness checklist; verify current DPDP Rules status on the official MeitY / DPDP portal. Not legal advice.</li>
+    <li>Evidence older than the freshness window (default 26 h) downgrades <code>pass</code> to <code>partial</code>; {{ summary.stale_evidence }} control(s) were marked stale in this run.</li>
+  </ul>
+</section>

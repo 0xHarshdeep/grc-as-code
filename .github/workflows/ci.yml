@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Validate catalogue and crosswalk
+        run: python scripts/validate_catalogue.py
+      - name: Check generated crosswalk doc is current
+        run: python scripts/render_crosswalk.py > /tmp/crosswalk.md && diff -u docs/crosswalk.md /tmp/crosswalk.md
+      - name: Run tests
+        run: python -m pytest tests/ -q
+      - name: Offline pipeline smoke (demo fixture profile)
+        run: python scripts/demo_collect.py --date 2026-12-27 --profile demo && python -m engine.runner --date 2026-12-27

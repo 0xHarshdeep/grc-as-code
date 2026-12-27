@@ -1,0 +1,499 @@
+controls:
+- id: ISO-A.5.1
+  framework: ISO27001:2022
+  ref: A.5.1
+  title: Information security policy set is approved and reviewed
+  intent: A documented information security policy must exist, be approved by management, communicated
+    to staff and reviewed on a fixed cadence so direction stays current.
+  theme: Organisational controls
+  severity: high
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Publish the policy in a version-controlled document, record owner and approval date, schedule
+    an annual review, and collect staff acknowledgement.
+  crosswalk:
+  - SOC2-CC1.1
+  - SOC2-CC5.1
+  - DPDP-01
+  - CSF-GV.PO-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.2
+  framework: ISO27001:2022
+  ref: A.5.2
+  title: Security roles and responsibilities are assigned
+  intent: Every security and privacy duty has a named role owner so accountability for controls, evidence
+    and remediation is unambiguous.
+  theme: Organisational controls
+  severity: medium
+  owner: Founders/Management
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a RACI or role register covering security, privacy, cloud, application and HR
+    duties, and review it when staff or systems change.
+  crosswalk:
+  - SOC2-CC1.2
+  - DPDP-12
+  - CSF-GV.RR-02
+  - DPDP-15
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.3
+  framework: ISO27001:2022
+  ref: A.5.3
+  title: Duties are segregated to limit concentrated privilege
+  intent: Conflicting duties such as administration, approval and audit must be split so one compromised
+    account cannot both change and conceal a configuration.
+  theme: Organisational controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_iam.separate_duties
+  manual: false
+  evidence_source: aws_iam
+  remediation: Separate break-glass and daily-use identities, move admin permissions into time-bound roles,
+    and remove long-lived access keys from accounts with admin rights.
+  crosswalk:
+  - SOC2-CC6.3
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.31
+  framework: ISO27001:2022
+  ref: A.5.31
+  title: Legal, statutory and regulatory requirements are identified
+  intent: The organisation identifies and tracks legal, regulatory and contractual security and privacy
+    obligations, including India DPDP Act 2023, and reviews compliance against them.
+  theme: Organisational controls
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a legal obligation register covering DPDP Act 2023, contractual security terms
+    and sector rules, assign owners and review it quarterly.
+  crosswalk:
+  - SOC2-CC1.1
+  - SOC2-CC2.1
+  - DPDP-01
+  - DPDP-14
+  - CSF-GV.OC-03
+  - DPDP-02
+  - DPDP-04
+  - DPDP-10
+  - SOC2-CC2.2
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.5
+  framework: ISO27001:2022
+  ref: A.5.5
+  title: Regulator and authority contacts are maintained
+  intent: A current contact list for CERT-In, the Data Protection Board and other regulators lets the
+    organisation notify incidents within legal timelines.
+  theme: Organisational controls
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Document regulator contacts, escalation routes and notification templates in the incident
+    runbook, and review the list quarterly.
+  crosswalk:
+  - SOC2-CC7.4
+  - DPDP-09
+  - CSF-RS.CO-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.33
+  framework: ISO27001:2022
+  ref: A.5.33
+  title: Records are protected and retained securely
+  intent: Records containing personal or confidential data are protected from loss, alteration and unauthorised
+    access, retained per schedule and securely disposed of afterwards.
+  theme: Organisational controls
+  severity: medium
+  owner: Cloud Platform
+  check: aws_cloudtrail.log_validation
+  manual: false
+  evidence_source: aws_cloudtrail
+  remediation: Enable CloudTrail log integrity validation, store logs in protected storage and document
+    retention and disposal schedules.
+  crosswalk:
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - DPDP-13
+  - CSF-PR.DS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.7
+  framework: ISO27001:2022
+  ref: A.5.7
+  title: Threat intelligence informs control priorities
+  intent: External threat and vulnerability information must be collected and used to adjust detection
+    and patching priorities.
+  theme: Organisational controls
+  severity: medium
+  owner: Security Team
+  check: aws_guardduty.no_open_high_findings
+  manual: false
+  evidence_source: aws_guardduty
+  remediation: Enable GuardDuty in all active regions, triage high-severity findings within SLA, and document
+    how threat feeds feed into risk reviews.
+  crosswalk:
+  - SOC2-CC7.2
+  - CSF-ID.RA-02
+  - CSF-DE.AE-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.8
+  framework: ISO27001:2022
+  ref: A.5.8
+  title: Security is embedded in project and change gates
+  intent: New projects and significant changes must pass a security review covering design, data handling
+    and testing before release.
+  theme: Organisational controls
+  severity: high
+  owner: AppSec
+  check: github.branch_reviews_required
+  manual: false
+  evidence_source: github_repo
+  remediation: Require an approving review and stale-approval dismissal on the default branch, and add
+    a security checklist item to project intake and release records.
+  crosswalk:
+  - SOC2-CC8.1
+  - DPDP-14
+  - CSF-PR.PS-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.9
+  framework: ISO27001:2022
+  ref: A.5.9
+  title: Information and asset inventory is maintained
+  intent: The organisation must know which information stores and cloud resources exist, who owns them
+    and which data they hold.
+  theme: Organisational controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.bucket_count_expected
+  manual: false
+  evidence_source: aws_s3
+  remediation: Register every S3 bucket and data store in an inventory with owner, classification and
+    retention, and cap unapproved bucket creation via Service Control Policies.
+  crosswalk:
+  - SOC2-CC6.1
+  - DPDP-14
+  - CSF-ID.AM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.10
+  framework: ISO27001:2022
+  ref: A.5.10
+  title: Acceptable use and confidentiality rules are acknowledged
+  intent: Staff handling personal or confidential data must sign and periodically re-acknowledge rules
+    on acceptable use, confidentiality and device handling.
+  theme: Organisational controls
+  severity: medium
+  owner: HR
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Include acceptable-use and confidentiality clauses in onboarding, track signed acknowledgements
+    centrally and repeat annually.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.11
+  framework: ISO27001:2022
+  ref: A.5.11
+  title: Access and assets are reclaimed on role change or exit
+  intent: Devices, credentials and access tokens must be recovered or disabled when staff or contractors
+    leave so orphaned access does not persist.
+  theme: Organisational controls
+  severity: medium
+  owner: IT Admin
+  check: gws.dormant_accounts_suspended
+  manual: false
+  evidence_source: gws_admin
+  remediation: Suspend leaver and dormant accounts the same day, recover devices via the leaver checklist
+    and review active directory accounts quarterly.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.12
+  framework: ISO27001:2022
+  ref: A.5.12
+  title: Information is classified by sensitivity
+  intent: Data and systems must carry a classification such as public, internal, confidential or restricted
+    so protection matches sensitivity.
+  theme: Organisational controls
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Define a classification scheme covering personal data, label data stores in the asset inventory
+    and include classification in vendor and project reviews.
+  crosswalk:
+  - ISO-A.5.13
+  - DPDP-14
+  - CSF-ID.AM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.13
+  framework: ISO27001:2022
+  ref: A.5.13
+  title: Information is labelled according to the scheme
+  intent: Classification labels must be applied in repositories, document stores and exports so handlers
+    can recognise protected content.
+  theme: Organisational controls
+  severity: medium
+  owner: IT Admin
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Add classification metadata to document templates, repositories and export headers, and
+    spot-check samples each quarter.
+  crosswalk:
+  - ISO-A.5.12
+  - DPDP-14
+  - CSF-ID.AM-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.14
+  framework: ISO27001:2022
+  ref: A.5.14
+  title: Data transfer is restricted to protected channels
+  intent: Information moving between systems, users or third parties must use encrypted and authenticated
+    channels with a defined transfer policy.
+  theme: Organisational controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.tls_only_policy
+  manual: false
+  evidence_source: aws_s3
+  remediation: Attach a bucket policy denying requests where aws:SecureTransport is false, enforce TLS
+    on internal services and record approved transfer methods.
+  crosswalk:
+  - SOC2-CC6.7
+  - DPDP-05
+  - CSF-PR.DS-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.15
+  framework: ISO27001:2022
+  ref: A.5.15
+  title: Access control policy sets least privilege by default
+  intent: Access to systems and data must be governed by a documented policy, defaulting to read-only
+    or no access unless a role needs more.
+  theme: Organisational controls
+  severity: high
+  owner: AppSec
+  check: github.default_repo_permission_read
+  manual: false
+  evidence_source: github_org
+  remediation: Set the GitHub organisation default repository permission to read, document role-to-permission
+    mappings and require justification for elevated roles.
+  crosswalk:
+  - SOC2-CC6.3
+  - DPDP-05
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.16
+  framework: ISO27001:2022
+  ref: A.5.16
+  title: Identity lifecycle covers joiners, movers and leavers
+  intent: Every identity must be uniquely owned, approved before creation and reviewed or suspended when
+    it becomes dormant or its holder leaves.
+  theme: Organisational controls
+  severity: high
+  owner: IT Admin
+  check: gws.users_inventoried
+  manual: false
+  evidence_source: gws_admin
+  remediation: Review the directory user list quarterly against HR records, suspend leavers the same day
+    and alert when directory size grows beyond the approved cap.
+  crosswalk:
+  - SOC2-CC6.2
+  - DPDP-03
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.17
+  framework: ISO27001:2022
+  ref: A.5.17
+  title: Authentication information is controlled and MFA is enforced
+  intent: Credentials must not be shared or exposed, and console access must require a second factor so
+    a stolen password alone is insufficient.
+  theme: Organisational controls
+  severity: critical
+  owner: Cloud Platform
+  check: aws_iam.users_mfa_enabled
+  manual: false
+  evidence_source: aws_iam
+  remediation: Enable MFA for every console user in IAM and enforce it with an IAM policy that denies
+    all actions except MFA management until a second factor is present.
+  crosswalk:
+  - SOC2-CC6.1
+  - DPDP-05
+  - CSF-PR.AA-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.18
+  framework: ISO27001:2022
+  ref: A.5.18
+  title: Access rights are granted and reviewed on least privilege
+  intent: Permissions must be limited to duties, reviewed periodically and revoked promptly when no longer
+    needed; standing admin rights are discouraged.
+  theme: Organisational controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_iam.least_privilege_admin
+  manual: false
+  evidence_source: aws_iam
+  remediation: Remove AdministratorAccess from IAM users, grant permissions through scoped roles or groups,
+    and record a quarterly access review sign-off.
+  crosswalk:
+  - SOC2-CC6.3
+  - DPDP-05
+  - CSF-PR.AA-01
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.19
+  framework: ISO27001:2022
+  ref: A.5.19
+  title: Supplier security posture is assessed before onboarding
+  intent: Third parties with access to data or systems must be assessed for security and privacy controls
+    before contracts or access are granted.
+  theme: Organisational controls
+  severity: medium
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Maintain a vendor register with risk rating, security questionnaire and data-processing
+    role, and re-assess higher-risk vendors annually.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.20
+  framework: ISO27001:2022
+  ref: A.5.20
+  title: Supplier agreements include security and privacy terms
+  intent: Contracts must state security obligations, breach notification, audit rights, data return and
+    deletion, and processing limits.
+  theme: Organisational controls
+  severity: high
+  owner: Legal/DPO
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Use a standard security and data-processing addendum for all vendors, and track signed
+    contract versions in the vendor register.
+  crosswalk:
+  - SOC2-CC9.2
+  - DPDP-08
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.21
+  framework: ISO27001:2022
+  ref: A.5.21
+  title: ICT supply chain risks are managed
+  intent: Risks flowing through hosting, software and support providers must be identified and managed
+    with agreed service levels and exit plans.
+  theme: Organisational controls
+  severity: medium
+  owner: Operations
+  check: github.outside_collaborators_limited
+  manual: false
+  evidence_source: github_org
+  remediation: Review outside collaborators and third-party repository access quarterly, log each external
+    party's purpose and remove access when the engagement ends.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.22
+  framework: ISO27001:2022
+  ref: A.5.22
+  title: Supplier changes and performance are monitored
+  intent: Supplier security and service performance must be monitored, including changes to sub-processors,
+    certificates and service scope.
+  theme: Organisational controls
+  severity: medium
+  owner: Operations
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Hold periodic vendor reviews covering incidents, sub-processor changes and SLA performance,
+    with minutes stored in the vendor register.
+  crosswalk: []
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.23
+  framework: ISO27001:2022
+  ref: A.5.23
+  title: Cloud service security is established and maintained
+  intent: Use of cloud services must follow a documented baseline covering access, public exposure, encryption,
+    logging and shared-responsibility boundaries.
+  theme: Organisational controls
+  severity: high
+  owner: Cloud Platform
+  check: aws_s3.bucket_public_access_blocked
+  manual: false
+  evidence_source: aws_s3
+  remediation: Enable S3 Block Public Access at account level and on every bucket, document the cloud
+    baseline and compare account configuration against it.
+  crosswalk:
+  - SOC2-CC6.6
+  - CSF-GV.OC-03
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.24
+  framework: ISO27001:2022
+  ref: A.5.24
+  title: Incident management responsibilities and process are planned
+  intent: An incident response plan defines roles, severity levels, escalation, communications and evidence
+    handling before an event occurs.
+  theme: Organisational controls
+  severity: high
+  owner: Security Team
+  check: null
+  manual: true
+  evidence_source: manual
+  remediation: Write and annually test an incident response runbook covering roles, severity, communication
+    and evidence handling, with a tabletop exercise record.
+  crosswalk:
+  - ISO-A.5.25
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - DPDP-09
+  - CSF-RS.MA-01
+  - CSF-RS.CO-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'
+- id: ISO-A.5.25
+  framework: ISO27001:2022
+  ref: A.5.25
+  title: Security events are assessed and classified
+  intent: Events from logs and detection tools must be triaged against severity and impact criteria so
+    genuine incidents are identified quickly.
+  theme: Organisational controls
+  severity: high
+  owner: Security Team
+  check: aws_guardduty.no_open_high_findings
+  manual: false
+  evidence_source: aws_guardduty
+  remediation: Enable GuardDuty and a ticketing workflow for findings, define triage severity criteria
+    and review open high-severity findings daily.
+  crosswalk:
+  - ISO-A.5.24
+  - SOC2-CC7.3
+  - SOC2-CC7.4
+  - DPDP-09
+  - CSF-RS.MA-01
+  - CSF-RS.CO-02
+  version_added: '2026-12-27'
+  last_reviewed: '2026-12-27'

@@ -1,0 +1,33 @@
+{
+  "account_id": "444455556666",
+  "api_version": "fixture",
+  "calls": [
+    "cloudtrail:DescribeTrails",
+    "cloudtrail:GetTrailStatus",
+    "cloudtrail:GetEventSelectors"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "any_trail_logging": true,
+    "trails": [
+      {
+        "cloudwatch_logs_arn_set": true,
+        "home_region": "ap-south-1",
+        "is_logging": true,
+        "is_multi_region": false,
+        "is_organization_trail": true,
+        "log_file_validation": false,
+        "name_hash": "628b49d96dcd",
+        "s3_bucket": "7dc96f776c84",
+        "s3_bucket_public": false,
+        "selectors_include_read_events": true
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/aws_cloudtrail_demo.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "aws_cloudtrail"
+}

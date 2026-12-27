@@ -1,0 +1,71 @@
+{
+  "account_id": "444455556666",
+  "api_version": "fixture",
+  "calls": [
+    "s3:ListAllMyBuckets",
+    "s3:GetBucketPublicAccessBlock",
+    "s3:GetEncryptionConfiguration",
+    "s3:GetBucketVersioning",
+    "s3:GetBucketPolicy",
+    "s3:GetBucketAcl"
+  ],
+  "collected_at": "2026-12-27T19:32:23+05:30",
+  "data": {
+    "buckets": [
+      {
+        "acl_public": false,
+        "encryption": {
+          "algorithm": "aws:kms",
+          "kms_key": true
+        },
+        "name_hash": "7dc96f776c84",
+        "policy_denies_insecure_transport": true,
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "versioning": "Enabled"
+      },
+      {
+        "acl_public": false,
+        "encryption": {
+          "algorithm": "aws:kms",
+          "kms_key": true
+        },
+        "name_hash": "4814d92093ac",
+        "policy_denies_insecure_transport": true,
+        "public_access_block": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "versioning": "Enabled"
+      },
+      {
+        "acl_public": true,
+        "encryption": {
+          "algorithm": null,
+          "kms_key": false
+        },
+        "name_hash": "a2844066123c",
+        "policy_denies_insecure_transport": false,
+        "public_access_block": {
+          "block_public_acls": false,
+          "block_public_policy": false,
+          "ignore_public_acls": false,
+          "restrict_public_buckets": false
+        },
+        "versioning": "Unversioned"
+      }
+    ]
+  },
+  "fixture_file": "tests/fixtures/demo/aws_s3_demo.json",
+  "fixture_note": "SAMPLE FIXTURE DATA authored for offline verification. Not live AWS/GitHub/Workspace/M365 evidence; no account was connected.",
+  "fixture_profile": "demo",
+  "is_fixture": true,
+  "region": "ap-south-1",
+  "source": "aws_s3"
+}

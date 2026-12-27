@@ -1,0 +1,168 @@
+<section id="evidence-detail">
+  <h2>4. Full control matrix &amp; evidence detail</h2>
+  {% for group in matrix %}
+  <h3 id="fw-{{ group.framework | anchor }}">{{ group.framework }} — {{ group.summary.pass }} pass / {{ group.summary.applicable }} applicable ({{ group.summary.score_pct if group.summary.score_pct is not none else "—" }}%)</h3>
+  <p class="small muted">{{ group.summary.partial }} partial · {{ group.summary.fail }} fail · {{ group.summary.na }} na · {{ group.summary.error }} error · {{ group.summary.total }} total</p>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Ref</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Severity</th>
+        <th>Owner</th>
+        <th>Reason</th>
+        <th>Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in group.rows %}
+      <tr id="control-{{ r.control_id | anchor }}" class="{% if r.status == 'na' and r.manual %}row-na{% endif %}">
+        <td class="nowrap"><code>{{ r.control_id }}</code>{% if r.manual %}<div class="small muted">manual</div>{% endif %}</td>
+        <td class="nowrap">{{ r.ref }}</td>
+        <td>{{ r.title }}{% if r.stale %} <span class="small sev-high">(stale evidence)</span>{% endif %}</td>
+        <td class="nowrap"><span class="badge badge-{{ r.status }}">{{ r.status | status_icon }} {{ r.status | status_label }}</span></td>
+        <td class="nowrap"><span class="sev sev-{{ r.severity }}">{{ r.severity }}</span></td>
+        <td>{{ r.owner }}</td>
+        <td class="small">{{ r.reason }}</td>
+        <td>
+          {% if r.evidence_ref %}
+          <a class="evidence-link" href="{{ r.evidence_ref | evidence_href }}">{{ r.evidence_ref }}</a>
+          {% if r.evidence_sha256 %}<div class="hash" title="{{ r.evidence_sha256 }}">sha256:{{ r.evidence_sha256[:16] }}…</div>{% endif %}
+          {% else %}<span class="muted">—</span>{% endif %}
+          {% if r.crosswalk %}<details class="small"><summary>crosswalk ({{ r.crosswalk | length }})</summary>{{ r.crosswalk | join(", ") }}</details>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+
+  <h3 id="evidence-provenance">Evidence appendix &amp; provenance</h3>
+  <p class="small muted">Envelope schema: <code>docs/evidence-schema.md</code>. Raw evidence is sanitised before storage; retention and handling rules are in <code>evidence/README.md</code>. Fixture runs are clearly labelled and are not live account evidence.</p>
+  <table>
+    <thead>
+      <tr><th>Source</th><th>Collected at</th><th>API / mode</th><th>Rows</th><th>Calls</th><th>SHA-256</th><th>Fixture?</th></tr>
+    </thead>
+    <tbody>
+      {% for e in evidence_sources %}
+      <tr>
+        <td><a href="{{ e.evidence_ref | evidence_href }}"><code>{{ e.source }}</code></a><div class="small muted">{{ e.evidence_ref }}</div></td>
+        <td class="nowrap small">{{ e.collected_at or "—" }}</td>
+        <td class="small">{{ e.api_version or "—" }}</td>
+        <td class="small">{{ e.item_summary or "—" }}</td>
+        <td class="small">{% if e.calls %}{{ e.calls | join(", ") }}{% else %}—{% endif %}</td>
+        <td><span class="hash" title="{{ e.sha256 }}">{{ e.sha256[:16] if e.sha256 else "—" }}…</span></td>
+        <td>{{ "yes" if e.is_fixture else "no" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="small">Retention: live raw evidence is an ephemeral CI artifact (90 days) and is not committed; this repository ships only clearly labelled fixture evidence for offline reproduction. Reproduce with <code>make demo</code> (or <code>make clean</code>), which runs <code>scripts/build_all.sh --date &lt;date&gt; --profile demo|clean</code>.</p>
+
+  {% if report.is_fixture_run %}
+  <h3>Fixture provenance</h3>
+  <table>
+    <thead><tr><th>Source</th><th>Fixture file</th><th>Note</th></tr></thead>
+    <tbody>
+      {% for e in evidence_sources %}
+      <tr>
+        <td><code>{{ e.source }}</code></td>
+        <td class="small">{{ e.fixture_file or "—" }}</td>
+        <td class="small">{{ e.fixture_note or "Sample fixture data authored for offline verification; not live evidence." }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if policy_mapping is not none %}
+  <h3 id="policy-coverage">Policy coverage (draft) — human review pending</h3>
+  <p class="small"><strong>Draft only.</strong> Policy-mapper suggestions are never evidence, never set a control status and never modify <code>results/</code>. A reviewer must fill <code>reviewer_decision</code>.</p>
+  {% if policy_mapping %}
+  <table>
+    <thead>
+      <tr><th>Policy file</th><th>Chunk</th><th>Page</th><th>Excerpt</th><th>Control</th><th>Confidence</th><th>Type</th><th>Rationale</th><th>Review flag</th><th>Reviewer decision</th></tr>
+    </thead>
+    <tbody>
+      {% for row in policy_mapping %}
+      <tr>
+        <td class="small">{{ row.policy_file }}</td>
+        <td class="nowrap"><code>{{ row.chunk_id }}</code></td>
+        <td>{{ row.page }}</td>
+        <td class="small">“{{ row.excerpt }}”</td>
+        <td class="nowrap"><code>{{ row.control_id }}</code></td>
+        <td>{{ row.confidence }}</td>
+        <td>{{ row.mapping_type }}</td>
+        <td class="small">{{ row.rationale }}</td>
+        <td>{{ row.needs_human_review }}</td>
+        <td>{{ row.reviewer_decision }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="small muted">No suggestions rows were supplied for this report.</p>
+  {% endif %}
+  {% endif %}
+
+  <h3 id="trend">5. Trend over time</h3>
+  {% if trend|length >= 2 %}
+  <table>
+    <thead>
+      <tr><th>Snapshot date</th><th class="right">Applicable</th><th class="right">Pass</th><th class="right">Partial</th><th class="right">Fail</th><th class="right">N/A</th><th class="right">Error</th><th class="right">Weighted score</th><th class="right">Critical gaps</th></tr>
+    </thead>
+    <tbody>
+      {% for t in trend %}
+      <tr>
+        <td><code>{{ t.snapshot_date }}</code></td>
+        <td class="right">{{ t.applicable }}</td>
+        <td class="right">{{ t.pass }}</td>
+        <td class="right">{{ t.partial }}</td>
+        <td class="right">{{ t.fail }}</td>
+        <td class="right">{{ t.na }}</td>
+        <td class="right">{{ t.error }}</td>
+        <td class="right">{{ t.score_pct if t.score_pct is not none else "—" }}%</td>
+        <td class="right">{{ t.critical_fails }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if trend_svg %}<div>{{ trend_svg | safe }}</div>{% endif %}
+  {% if period_diff %}
+  <div class="two-col">
+    <div>
+      <h4>New in available history ({{ period_diff.previous_date }} → {{ period_diff.date }})</h4>
+      {% if period_diff.new_failures %}
+      <ul class="small">{% for f in period_diff.new_failures %}<li><code>{{ f.control_id }}</code> — {{ f.severity }} (was {{ f.previous_status }})</li>{% endfor %}</ul>
+      {% else %}<p class="small muted">None.</p>{% endif %}
+    </div>
+    <div>
+      <h4>Closed in available history</h4>
+      {% if period_diff.fixed %}
+      <ul class="small">{% for f in period_diff.fixed %}<li><code>{{ f.control_id }}</code> — {{ f.severity }} (was {{ f.previous_status }})</li>{% endfor %}</ul>
+      {% else %}<p class="small muted">None.</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="small muted">Trend will appear once two or more dated snapshots exist (currently {{ trend|length }}).</p>
+  {% endif %}
+
+  <h3 id="methodology">6. Methodology</h3>
+  <dl class="method small">
+    <dt>Status definitions</dt>
+    <dd><span class="badge badge-pass">✓ Pass</span> evidence meets the check; <span class="badge badge-partial">◐ Partial</span> some elements met or evidence is stale; <span class="badge badge-fail">✗ Fail</span> evidence violates the check; <span class="badge badge-na">– N/A</span> manual evidence requested or not applicable; <span class="badge badge-error">! Error</span> evidence missing or the check raised — never counted as a pass.</dd>
+    <dt>Scoring formula</dt>
+    <dd>Severity weights: critical=4, high=3, medium=2, low=1. Weighted score = sum(weight for pass) / sum(weight for pass + partial + fail) × 100, rounded to whole percent. <code>na</code> and <code>error</code> are excluded from the denominator. Raw pass rate = pass / applicable. Critical/high gap counts include partial and fail.</dd>
+    <dt>Severity definitions</dt>
+    <dd><strong>Critical</strong>: direct exposure of data or privileged access (e.g. admin without MFA, public unencrypted storage). <strong>High</strong>: material control weakness. <strong>Medium</strong>: process/governance weakness with limited direct exposure. <strong>Low</strong>: hygiene or documentation improvement.</dd>
+    <dt>Freshness and manual review</dt>
+    <dd>Evidence older than 26 hours (default <code>max_age_hours</code>) downgrades <code>pass</code> to <code>partial</code> and is marked stale. Manual controls stay <code>na</code> ("manual evidence required") until human-uploaded evidence is reviewed; automated checks never mark manual controls as pass.</dd>
+    <dt>Policy mapper disclaimer</dt>
+    <dd>The optional LLM policy mapper produces suggestions only; it is never evidence, never changes <code>results/</code>, and every suggestion requires human review (<code>reviewer_decision</code>) before being referenced.</dd>
+    <dt>Determinism</dt>
+    <dd>Rendering uses only <code>results/&lt;date&gt;.json</code>, snapshots, and (when present) raw evidence metadata; ordering is deterministic and no render-time clock is embedded, so rebuilding the same inputs gives identical HTML.</dd>
+  </dl>
+</section>

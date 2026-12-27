@@ -1,0 +1,113 @@
+name: daily-grc-snapshot
+
+# Outline workflow: schedule is 21:30 UTC = 02:30 IST next day.
+# This repository currently runs in offline fixture mode because no live
+# AWS/GitHub/Workspace/M365 account is connected. Wiring live collection
+# requires read-only secrets (see docs/*-permissions.md) and a real collector;
+# keep the fixture fallback clearly labelled.
+on:
+  schedule:
+    - cron: "30 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write     # commit snapshot + results
+  issues: write       # open/update regression issue
+  id-token: write     # optional AWS OIDC for live mode
+
+concurrency:
+  group: grc-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    env:
+      SNAPSHOT_DATE: ${{ github.event.repository.updated_at && '' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Set snapshot date (UTC)
+        id: date
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      # LIVE MODE (not enabled here): replace this step with the live collector
+      # and provide read-only credentials via OIDC/secrets:
+      #   AWS_ROLE_ARN, GH_TOKEN, GOOGLE_APPLICATION_CREDENTIALS_JSON,
+      #   M365_GRAPH_TOKEN (see docs/aws-readonly-policy.json and
+      #   docs/github-permissions.md, docs/identity-permissions.md).
+      #   python -m scripts.collect_all --date "${{ steps.date.outputs.date }}"
+      - name: Collect evidence (offline fixture profile)
+        run: python scripts/demo_collect.py --date "${{ steps.date.outputs.date }}" --profile demo
+
+      - name: Evaluate, snapshot, report
+        run: python scripts/build_all.sh --date "${{ steps.date.outputs.date }}" --profile demo
+
+      - name: Diff vs previous snapshot
+        id: diff
+        run: |
+          python -m engine.diff \
+            --today "snapshots/${{ steps.date.outputs.date }}.json" \
+            --out diff.json
+          NEW_HIGH=$(python -c "import json; print(json.load(open('diff.json'))['counts']['new_high_or_critical'])")
+          echo "new_high_or_critical=$NEW_HIGH" >> "$GITHUB_OUTPUT"
+          python report/diff_report.py --date "${{ steps.date.outputs.date }}" || true
+
+      - name: Commit snapshot and results
+        run: |
+          git config user.name "grc-bot"
+          git config user.email "grc-bot@users.noreply.github.com"
+          git add snapshots results report/out evidence/raw
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "chore: daily snapshot ${{ steps.date.outputs.date }}"
+            git push
+          fi
+
+      - name: Alert on new high/critical regressions
+        if: steps.diff.outputs.new_high_or_critical != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const d = JSON.parse(fs.readFileSync('diff.json', 'utf8'));
+            const date = '${{ steps.date.outputs.date }}';
+            const high = d.new_failures.filter(x => ['high', 'critical'].includes(x.severity));
+            const title = `[GRC regression] ${high.length} new high/critical gap(s) — ${date}`;
+            const body = [
+              `Snapshot: results/${date}.json`,
+              `New high/critical failures: ${high.length}`,
+              ...high.map(f => `- \`${f.control_id}\` (${f.severity}, was ${f.previous_status}): ${f.reason}`),
+              '',
+              `Report: report/out/${date}/index.html`,
+            ].join('\n');
+            // Reuse an existing open regression issue for this control set instead of spamming daily.
+            const open = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'grc-regression',
+            });
+            const existing = open.data.find(i => i.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['grc-regression'],
+              });
+            }
+
+      - name: Upload raw evidence (90-day artifact, not committed in live mode)
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-raw-${{ steps.date.outputs.date }}
+          path: evidence/raw
+          retention-days: 90

@@ -22,7 +22,7 @@ jobs:
       - name: Validate catalogue and crosswalk
         run: python scripts/validate_catalogue.py
       - name: Check generated crosswalk doc is current
-        run: python scripts/render_crosswalk.py > /tmp/crosswalk.md && diff -u docs/crosswalk.md /tmp/crosswalk.md
+        run: python scripts/render_crosswalk.py --write && git diff --exit-code docs/crosswalk.md
       - name: Run tests
         run: python -m pytest tests/ -q
       - name: Offline pipeline smoke (demo fixture profile)

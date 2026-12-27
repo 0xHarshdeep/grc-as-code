@@ -176,8 +176,10 @@ failures appear → upload raw evidence as a 90-day Actions artifact (not commit
 validation, checks `docs/crosswalk.md` is current, runs pytest, and performs an offline pipeline smoke
 run on PRs/pushes.
 
-**These workflow files are outlines and have not been executed on GitHub Actions** (no remote was
-added; cron/issue-create paths are unverified).
+**CI (`ci.yml`) is live and green on GitHub Actions** (run 2026-12-27 on `0xHarshdeep/grc-as-code`,
+commit `b3280fd`). The scheduled `daily-snapshot.yml` outline has not fired yet (cron/issue-create
+paths are unverified; only one snapshot, `snapshots/2026-12-27.json`, exists; trigger it manually
+with `gh workflow run daily-snapshot.yml -R 0xHarshdeep/grc-as-code` to test it).
 
 ## Limitations and what was NOT run
 
@@ -187,7 +189,8 @@ added; cron/issue-create paths are unverified).
   and the least-privilege policies are unvalidated against IAM Access Analyzer.
 - **No live LLM call was made.** The policy mapper was only run with `--dry-run` and mocked tests;
   provider HTTP code paths were not tested against Ollama/OpenAI/Anthropic endpoints.
-- **GitHub Actions were not run.** Workflow outlines are not executed here (no remote, no push).
+- **The scheduled daily workflow has not run yet.** `ci.yml` passed on GitHub Actions; the
+  `daily-snapshot.yml` cron/issue-create path is untested and there is a single snapshot commit.
 - **No PDF export.** `weasyprint` is not installed; `make report-pdf` prints a fallback instruction to
   print from the browser. The report has A4 print CSS.
 - **Only 32 of 57 check functions are referenced by the current catalogue** (e.g. several
